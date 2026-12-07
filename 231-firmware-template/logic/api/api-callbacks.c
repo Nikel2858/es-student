@@ -1,23 +1,14 @@
-#include "api.h"
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
-#include "pico/stdlib.h"
-#include "led-task.h"
-#include "button-task.h"
-#include "pi-task.h"
-#include "logging/log.h"
+#include "api-commands.h"
+#include "led-task/led-task.h"
+#include "button-task/button-task.h"
+#include "pi-task/pi-task.h"
 #include "device/device.h"
 #include "profiling/profiling.h"
 #include "systime/systime.h"
 #include "firmware.h"
-
-typedef struct
-{
-    const char *name;
-    const char *help;
-    void (*callback)(const command_t *);
-} api_command_t;
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 static void print_led_state(void)
 {
@@ -103,7 +94,7 @@ static void cmd_pi_start(const command_t *cmd)
 
 static void cmd_pi(const command_t *cmd) { (void)cmd; printf("%s", pi_task_get_result()); }
 
-static const api_command_t commands[] = {
+const api_command_t api_commands[] = {
     { "info", "device passport", cmd_info },
     { "uptime", "time since reset", cmd_uptime },
     { "profiling", "show profiling stopwatches", cmd_profiling },
@@ -117,29 +108,4 @@ static const api_command_t commands[] = {
     { "pi", "get pi result", cmd_pi },
 };
 
-#define COMMAND_COUNT (sizeof(commands) / sizeof(commands[0]))
-
-void api_handle(const command_t *command)
-{
-    if (command->truncated) {
-        printf("error: command longer than 63 characters or 4 arguments\n");
-        return;
-    }
-
-    if (strcmp(command->name, "help") == 0) {
-        printf("help             list of commands\n");
-        for (size_t i = 0; i < COMMAND_COUNT; i++) {
-            printf("%-16s %s\n", commands[i].name, commands[i].help);
-        }
-        return;
-    }
-
-    for (size_t i = 0; i < COMMAND_COUNT; i++) {
-        if (strcmp(command->name, commands[i].name) == 0) {
-            commands[i].callback(command);
-            return;
-        }
-    }
-
-    printf("error: unknown command '%s', try help\n", command->name);
-}
+const uint32_t api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);

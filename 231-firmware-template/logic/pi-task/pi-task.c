@@ -59,8 +59,7 @@ const char* pi_task_get_result(void)
     static char result_buffer[64];
     if (state == PI_STATE_IDLE) return "pi: not started\n";
     else if (state == PI_STATE_RUNNING) return "pi: running\n";
-    else
-    {
+    else {
         snprintf(result_buffer, sizeof(result_buffer), "pi: %.9f in %llu ms\n", pi_value, spent_us / 1000);
         return result_buffer;
     }
