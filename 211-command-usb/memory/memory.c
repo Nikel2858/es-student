@@ -4,8 +4,10 @@
 #include <stdlib.h>
 #include "hardware/regs/addressmap.h"
 #include "pico/stdlib.h"
+#include "hardware/gpio.h"
 #include "device.h"
 #include "command.h"
+#include "led.h"
 
 extern int main(void);
 
@@ -122,4 +124,24 @@ void fw_info(void)
     {
         printf("heap_variable   NULL\n");
     }
+}
+
+void boot_info(void)
+{
+    #define VECTOR_TABLE 0x10000100
+    const uint32_t *vectors = (const uint32_t *)VECTOR_TABLE;
+
+    uint32_t stack_top = vectors[0];
+    uint32_t reset_handler = vectors[1];
+
+    volatile uint32_t *gpio_in = (volatile uint32_t *)0xd0000004;
+    uint32_t led_bit = (*gpio_in >> led_pin()) & 1u;
+
+    printf("vector table   0x%08x\n", VECTOR_TABLE);
+    printf("  stack top    0x%08x\n", stack_top);
+    printf("  reset        0x%08x\n", reset_handler);
+    printf("  reset (even) 0x%08x\n", reset_handler & ~1u);
+    printf("gpio in        0xd0000004\n");
+    printf("  led bit      %u\n", led_bit);
+    printf("  gpio_get     %u\n", gpio_get(led_pin()));
 }
