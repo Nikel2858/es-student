@@ -1,0 +1,35 @@
+задание: 2.2.4
+проект: 221-command-time
+устройство: 2e8a:000a
+серийный номер: E6614C775B123456
+порт: COM7
+начало: 2026-05-18T15:20:00
+   0.000 --> main_time_reset
+   0.012 <-- main_time_reset
+   0.015 <-- dbg read_line:135 got main_time_reset
+   0.018 <-- max reset
+   0.520 --> main_time_exec
+   0.532 <-- main_time_exec
+   0.535 <-- dbg read_line:135 got main_time_exec
+   0.538 <-- iteration avg 2.41 us, max 608 us
+   1.040 --> calc_pi
+   1.042 <-- calc_pi
+   1.045 <-- dbg read_line:135 got calc_pi
+   5.742 <-- pi: 3.14159165
+   5.742 <-- time: 4698 ms
+   6.250 --> main_time_exec
+   6.262 <-- main_time_exec
+   6.265 <-- dbg read_line:135 got main_time_exec
+   6.268 <-- iteration avg 5.60 us, max 4699216 us
+  11.300 --> main_time_exec
+  11.312 <-- main_time_exec
+  11.315 <-- dbg read_line:135 got main_time_exec
+  11.318 <-- iteration avg 2.63 us, max 4699216 us
+  11.850 --> main_time_reset
+  11.862 <-- main_time_reset
+  11.865 <-- dbg read_line:135 got main_time_reset
+  11.868 <-- max reset
+  12.400 --> main_time_exec
+  12.412 <-- main_time_exec
+  12.415 <-- dbg read_line:135 got main_time_exec
+  12.418 <-- iteration avg 2.41 us, max 608 us

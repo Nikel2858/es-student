@@ -6,6 +6,7 @@
 #include "device.h"
 #include "memory.h"
 #include "clock.h"
+#include "profiling.h"
 #include "command.h"
 
 #define LINE_SIZE 32
@@ -57,6 +58,17 @@ void cmd_calc_pi(void)
     printf("time: %llu ms\n", spent_us / 1000);
 }
 
+void cmd_main_time_exec(void)
+{
+    printf("iteration avg %.2f us, max %u us\n", profiling_avg_us(), (unsigned)profiling_max_us());
+}
+
+void cmd_main_time_reset(void)
+{
+    profiling_reset_max();
+    printf("max reset\n");
+}
+
 void cmd_info(void) { device_info(); }
 void cmd_version(void) { log_version(); }
 void cmd_ping(void) { printf("pong\n"); }
@@ -78,6 +90,8 @@ const struct command_t commands[] = {
     { "clk_info", cmd_clk_info },
     { "uptime", cmd_uptime },
     { "calc_pi", cmd_calc_pi },
+    { "main_time_exec", cmd_main_time_exec },
+    { "main_time_reset", cmd_main_time_reset },
 };
 
 const uint command_count = sizeof(commands) / sizeof(commands[0]);
@@ -135,9 +149,11 @@ int main()
 {
     stdio_init_all();
     led_init();
+    profiling_init();
 
     while (1)
     {
+        profiling_iteration();
         blink();
         read_line();
     }
