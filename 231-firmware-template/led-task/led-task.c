@@ -15,7 +15,6 @@ static bool period_elapsed(uint64_t *last_us, uint64_t period_us)
     if (now_us - *last_us >= period_us)
     {
         *last_us += period_us;
-        // Если отстали больше чем на период, сбрасываем метку на текущее время
         if (now_us - *last_us >= period_us)
         {
             *last_us = now_us;
@@ -52,9 +51,15 @@ void led_task_set_state(led_state_t state)
     }
     else if (state == LED_STATE_BLINK)
     {
-        // Сдвигаем метку в прошлое, чтобы первое переключение произошло сразу
         last_toggle_us = time_us_64() - (period_ms * 1000ULL / 2);
     }
+}
+
+void led_task_next_state(void)
+{
+    if (led_state == LED_STATE_OFF) led_task_set_state(LED_STATE_ON);
+    else if (led_state == LED_STATE_ON) led_task_set_state(LED_STATE_BLINK);
+    else led_task_set_state(LED_STATE_OFF);
 }
 
 void led_task_handle(void)
@@ -75,10 +80,7 @@ void led_task_handle(void)
 
 bool led_task_set_period_ms(uint32_t new_period_ms)
 {
-    if (new_period_ms == 0)
-    {
-        return false;
-    }
+    if (new_period_ms == 0) return false;
     period_ms = new_period_ms;
     return true;
 }

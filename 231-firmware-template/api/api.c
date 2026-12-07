@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include "pico/stdlib.h"
 #include "led-task.h"
+#include "button-task.h"
 #include "log.h"
 #include "device.h"
 #include "profiling.h"
@@ -54,6 +55,13 @@ static void cmd_led_period(const command_t *cmd)
     print_led_state();
 }
 
+static void cmd_button(const command_t *cmd)
+{
+    (void)cmd;
+    const char *pressed_str = button_task_is_pressed() ? "pressed" : "released";
+    printf("button: %s, presses %u\n", pressed_str, (unsigned)button_task_get_press_count());
+}
+
 static void cmd_info(const command_t *cmd) { (void)cmd; device_info(); }
 static void cmd_uptime(const command_t *cmd) { (void)cmd; printf("uptime: %llu ms\n", time_us_64() / 1000); }
 static void cmd_main_time_exec(const command_t *cmd) { (void)cmd; printf("iteration avg %.2f us, max %u us\n", profiling_avg_us(), (unsigned)profiling_max_us()); }
@@ -97,6 +105,7 @@ static const api_command_t commands[] = {
     { "led_disable", "turn LED off", cmd_led_disable },
     { "led_blink", "blink LED", cmd_led_blink },
     { "led_period", "set blink period: led_period <period_ms>", cmd_led_period },
+    { "button", "button state and press count", cmd_button },
 };
 
 #define COMMAND_COUNT (sizeof(commands) / sizeof(commands[0]))
