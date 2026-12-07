@@ -5,6 +5,7 @@
 #include "pico/stdlib.h"
 #include "led-task.h"
 #include "button-task.h"
+#include "pi-task.h"
 #include "log.h"
 #include "device.h"
 #include "profiling.h"
@@ -67,7 +68,7 @@ static void cmd_uptime(const command_t *cmd) { (void)cmd; printf("uptime: %llu m
 static void cmd_main_time_exec(const command_t *cmd) { (void)cmd; printf("iteration avg %.2f us, max %u us\n", profiling_avg_us(), (unsigned)profiling_max_us()); }
 static void cmd_main_time_reset(const command_t *cmd) { (void)cmd; profiling_reset_max(); printf("max reset\n"); }
 
-static void cmd_calc_pi(const command_t *cmd)
+static void cmd_pi_start(const command_t *cmd)
 {
     uint32_t terms = 1000000;
     if (cmd->argc > 0)
@@ -76,29 +77,31 @@ static void cmd_calc_pi(const command_t *cmd)
         unsigned long val = strtoul(cmd->argv[0], &end, 10);
         if (*end != '\0' || val == 0)
         {
-            printf("error: usage calc_pi [terms]\n");
+            printf("error: usage pi_start [terms]\n");
             return;
         }
         terms = (uint32_t)val;
     }
 
-    double sum = 0.0;
-    double sign = 1.0;
-    for (uint32_t k = 0; k < terms; k++)
+    if (pi_task_start(terms))
     {
-        sum += sign / (2.0 * k + 1.0);
-        sign = -sign;
+        printf("pi: started, %u terms\n", (unsigned)terms);
     }
-    double pi = sum * 4.0;
+    else
+    {
+        printf("error: pi is busy\n");
+    }
+}
 
-    printf("pi: %.9f\n", pi);
-    printf("time: %llu ms\n", time_us_64() / 1000);
+static void cmd_pi(const command_t *cmd)
+{
+    (void)cmd;
+    printf("%s", pi_task_get_result());
 }
 
 static const api_command_t commands[] = {
     { "info", "device passport", cmd_info },
     { "uptime", "time since reset", cmd_uptime },
-    { "calc_pi", "calculate pi: calc_pi [terms]", cmd_calc_pi },
     { "main_time_exec", "superloop iteration: average and maximum", cmd_main_time_exec },
     { "main_time_reset", "reset maximum iteration", cmd_main_time_reset },
     { "led_enable", "turn LED on", cmd_led_enable },
@@ -106,6 +109,8 @@ static const api_command_t commands[] = {
     { "led_blink", "blink LED", cmd_led_blink },
     { "led_period", "set blink period: led_period <period_ms>", cmd_led_period },
     { "button", "button state and press count", cmd_button },
+    { "pi_start", "start pi calculation: pi_start [terms]", cmd_pi_start },
+    { "pi", "get pi result", cmd_pi },
 };
 
 #define COMMAND_COUNT (sizeof(commands) / sizeof(commands[0]))
