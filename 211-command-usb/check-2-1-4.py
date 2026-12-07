@@ -2,7 +2,6 @@ import time
 from datetime import datetime
 import serial
 from serial.tools import list_ports
-
 VENDOR_ID = 0x2E8A
 PRODUCT_ID = 0x000A
 TASK = "2.1.4"
@@ -10,32 +9,27 @@ PROJECT = "211-command-usb"
 LOG_NAME = "device-2-1-4.log"
 COMMAND = "fw_info"
 ANSWER_TIMEOUT_S = 1
-
 def find_board():
     for port in list_ports.comports():
         if port.vid == VENDOR_ID and port.pid == PRODUCT_ID:
             return port
     return None
-
 def talk(board):
     exchange = []
     with serial.Serial(board.device, timeout=0.5) as port:
         time.sleep(0.2)
         port.reset_input_buffer()
         started = time.monotonic()
-        
         for i in range(3):
             port.write((COMMAND + "\n").encode("ascii"))
             exchange.append((time.monotonic() - started, "-->", COMMAND))
             print("--> " + COMMAND, end="\r\n")
-            
             while time.monotonic() - started < (i + 1) * ANSWER_TIMEOUT_S:
                 line = port.readline().decode("ascii", "replace").strip()
                 if line:
                     exchange.append((time.monotonic() - started, "<--", line))
                     print("<-- " + line, end="\r\n")
     return exchange
-
 def write_log(board, exchange):
     with open(LOG_NAME, "w", encoding="utf-8") as log:
         log.write("задание: " + TASK + "\n")
@@ -47,11 +41,7 @@ def write_log(board, exchange):
         for moment, direction, text in exchange:
             log.write("%8.3f %s %s\n" % (moment, direction, text))
         log.write("итог: отправлено команд 3\n")
-
 board = find_board()
-if board is None:
-    print("Плата не найдена.", end="\r\n")
-else:
-    print("Плата на порту " + board.device, end="\r\n")
+if board is not None:
     exchange = talk(board)
     write_log(board, exchange)

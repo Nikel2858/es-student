@@ -1,16 +1,10 @@
 name: 2.1.4 Указатели на память
-
 on:
   push:
     paths:
       - '211-command-usb/**'
       - '.github/workflows/check-2-1-4.yml'
   workflow_dispatch:
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   check:
     uses: ant-lab-ru/es-test/.github/workflows/check-2-1-4.yml@master
