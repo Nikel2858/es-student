@@ -1,8 +1,13 @@
 #include "memory.h"
 #include <stdio.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include "hardware/regs/addressmap.h"
 #include "pico/stdlib.h"
+#include "device.h"
+#include "command.h"
+
+extern int main(void);
 
 extern char __flash_binary_start;
 extern char __flash_binary_end;
@@ -16,6 +21,9 @@ extern char __bss_end__;
 extern char __HeapLimit;
 extern char __StackBottom;
 extern char __StackTop;
+
+uint32_t data_variable = 100;
+uint32_t bss_variable;
 
 static void row(const char *name, uintptr_t start, uintptr_t end)
 {
@@ -67,4 +75,51 @@ void mem_info(void)
     unsigned heap_free = (uintptr_t)&__HeapLimit - bss_end;
     unsigned stack_free = (uintptr_t)&__StackTop - (uintptr_t)&__StackBottom;
     printf("  ram free    %8u for heap and %u for stack\n", heap_free, stack_free);
+}
+
+void fw_info(void)
+{
+    data_variable++;
+    bss_variable++;
+
+    uint32_t stack_variable = 1946;
+    uint32_t *heap_variable = malloc(sizeof(uint32_t));
+
+    if (heap_variable != NULL)
+    {
+        *heap_variable = 1951;
+    }
+
+    printf("object          address     value\n");
+
+    uintptr_t main_addr = (uintptr_t)main;
+    uintptr_t main_clean = main_addr & ~1u;
+    printf("main            0x%08x  0x%04x\n", (unsigned)main_addr, *(uint16_t *)main_clean);
+
+    uintptr_t fw_info_addr = (uintptr_t)fw_info;
+    uintptr_t fw_info_clean = fw_info_addr & ~1u;
+    printf("fw_info         0x%08x  0x%04x\n", (unsigned)fw_info_addr, *(uint16_t *)fw_info_clean);
+
+    printf("commands        0x%08x\n", (unsigned)(uintptr_t)commands);
+
+    for (uint i = 0; i < command_count; i++)
+    {
+        printf("- %-12s  0x%08x\n", commands[i].name, (unsigned)(uintptr_t)commands[i].handler);
+    }
+
+    printf("DEVICE_PROJECT  0x%08x  %s\n", (unsigned)(uintptr_t)DEVICE_PROJECT, DEVICE_PROJECT);
+    printf("DEVICE_BOARD    0x%08x  %s\n", (unsigned)(uintptr_t)DEVICE_BOARD, DEVICE_BOARD);
+    printf("data_variable   0x%08x  %u\n", (unsigned)(uintptr_t)&data_variable, data_variable);
+    printf("bss_variable    0x%08x  %u\n", (unsigned)(uintptr_t)&bss_variable, bss_variable);
+    printf("stack_variable  0x%08x  %u\n", (unsigned)(uintptr_t)&stack_variable, stack_variable);
+    
+    if (heap_variable != NULL)
+    {
+        printf("heap_variable   0x%08x  %u\n", (unsigned)(uintptr_t)heap_variable, *heap_variable);
+        free(heap_variable);
+    }
+    else
+    {
+        printf("heap_variable   NULL\n");
+    }
 }
