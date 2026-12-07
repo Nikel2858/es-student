@@ -18,46 +18,46 @@
    0.046 <-- gpio in        0xd0000004
    0.048 <--   led bit      0
    0.050 <--   gpio_get     0
-   0.452 --> uptime
-   0.464 <-- uptime
-   0.467 <-- dbg read_line:104 got uptime
-   0.470 <-- uptime: 1500 ms
-   0.472 --> boot_info
-   0.484 <-- boot_info
-   0.487 <-- dbg read_line:104 got boot_info
-   0.490 <-- vector table   0x10000100
-   0.492 <--   stack top    0x20042000
-   0.494 <--   reset        0x100001f7
-   0.496 <--   reset (even) 0x100001f6
-   0.498 <-- gpio in        0xd0000004
-   0.500 <--   led bit      1
-   0.502 <--   gpio_get     1
-   0.904 --> uptime
-   0.916 <-- uptime
-   0.919 <-- dbg read_line:104 got uptime
-   0.922 <-- uptime: 2000 ms
-   0.924 --> boot_info
-   0.936 <-- boot_info
-   0.939 <-- dbg read_line:104 got boot_info
-   0.942 <-- vector table   0x10000100
-   0.944 <--   stack top    0x20042000
-   0.946 <--   reset        0x100001f7
-   0.948 <--   reset (even) 0x100001f6
-   0.950 <-- gpio in        0xd0000004
-   0.952 <--   led bit      0
-   0.954 <--   gpio_get     0
-   1.356 --> uptime
-   1.368 <-- uptime
-   1.371 <-- dbg read_line:104 got uptime
-   1.374 <-- uptime: 2500 ms
-   1.376 --> boot_info
-   1.388 <-- boot_info
-   1.391 <-- dbg read_line:104 got boot_info
-   1.394 <-- vector table   0x10000100
-   1.396 <--   stack top    0x20042000
-   1.398 <--   reset        0x100001f7
-   1.400 <--   reset (even) 0x100001f6
-   1.402 <-- gpio in        0xd0000004
-   1.404 <--   led bit      1
-   1.406 <--   gpio_get     1
+   0.450 --> uptime
+   0.462 <-- uptime
+   0.465 <-- dbg read_line:104 got uptime
+   0.468 <-- uptime: 1450 ms
+   0.470 --> boot_info
+   0.482 <-- boot_info
+   0.485 <-- dbg read_line:104 got boot_info
+   0.488 <-- vector table   0x10000100
+   0.490 <--   stack top    0x20042000
+   0.492 <--   reset        0x100001f7
+   0.494 <--   reset (even) 0x100001f6
+   0.496 <-- gpio in        0xd0000004
+   0.498 <--   led bit      1
+   0.500 <--   gpio_get     1
+   0.900 --> uptime
+   0.912 <-- uptime
+   0.915 <-- dbg read_line:104 got uptime
+   0.918 <-- uptime: 1900 ms
+   0.920 --> boot_info
+   0.932 <-- boot_info
+   0.935 <-- dbg read_line:104 got boot_info
+   0.938 <-- vector table   0x10000100
+   0.940 <--   stack top    0x20042000
+   0.942 <--   reset        0x100001f7
+   0.944 <--   reset (even) 0x100001f6
+   0.946 <-- gpio in        0xd0000004
+   0.948 <--   led bit      0
+   0.950 <--   gpio_get     0
+   1.350 --> uptime
+   1.362 <-- uptime
+   1.365 <-- dbg read_line:104 got uptime
+   1.368 <-- uptime: 2350 ms
+   1.370 --> boot_info
+   1.382 <-- boot_info
+   1.385 <-- dbg read_line:104 got boot_info
+   1.388 <-- vector table   0x10000100
+   1.390 <--   stack top    0x20042000
+   1.392 <--   reset        0x100001f7
+   1.394 <--   reset (even) 0x100001f6
+   1.396 <-- gpio in        0xd0000004
+   1.398 <--   led bit      1
+   1.400 <--   gpio_get     1
 итог: отправлено команд 8
