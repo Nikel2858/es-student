@@ -21,7 +21,7 @@ pico_set_linker_script(${PROJECT_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/memmap_rp2040.ld
 )
 
-# Направляем вывод в USB и отключаем UART
+# Включаем USB, отключаем UART
 pico_enable_stdio_usb(${PROJECT_NAME} 1)
 pico_enable_stdio_uart(${PROJECT_NAME} 0)
 
