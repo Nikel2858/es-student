@@ -63,7 +63,6 @@ target_link_libraries(${PROJECT_NAME}
     device
 )
 
-# выключатель профилирования: 0 — вызовов секундомеров в образе нет
 target_compile_definitions(profiling PUBLIC
     PROFILING_ENABLED=1
 )
