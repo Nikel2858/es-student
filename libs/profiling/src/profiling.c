@@ -1,6 +1,7 @@
-#include "profiling.h"
+#include "profiling/profiling.h"
 #include "pico/stdlib.h"
-#include <stddef.h>
+
+#if PROFILING_ENABLED
 
 typedef struct {
     const char *name;
@@ -37,9 +38,7 @@ void profiling_stop(uint32_t id)
     uint32_t duration = now - stopwatches[id].start_time;
     stopwatches[id].count++;
     stopwatches[id].sum_us += duration;
-    if (duration > stopwatches[id].max_us) {
-        stopwatches[id].max_us = duration;
-    }
+    if (duration > stopwatches[id].max_us) stopwatches[id].max_us = duration;
     stopwatches[id].active = false;
 }
 
@@ -49,11 +48,8 @@ bool profiling_get(uint32_t id, profiling_result_t *result)
     result->name = stopwatches[id].name;
     result->count = stopwatches[id].count;
     result->max_us = stopwatches[id].max_us;
-    if (stopwatches[id].count > 0) {
-        result->mean_us = (float)stopwatches[id].sum_us / stopwatches[id].count;
-    } else {
-        result->mean_us = 0.0f;
-    }
+    if (stopwatches[id].count > 0) result->mean_us = (float)stopwatches[id].sum_us / stopwatches[id].count;
+    else result->mean_us = 0.0f;
     return true;
 }
 
@@ -66,3 +62,5 @@ void profiling_reset(void)
         stopwatches[i].active = false;
     }
 }
+
+#endif // PROFILING_ENABLED

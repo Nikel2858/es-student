@@ -6,9 +6,11 @@
 #include "led-task.h"
 #include "button-task.h"
 #include "pi-task.h"
-#include "log.h"
-#include "device.h"
-#include "profiling.h"
+#include "logging/log.h"
+#include "device/device.h"
+#include "profiling/profiling.h"
+#include "systime/systime.h"
+#include "firmware.h"
 
 typedef struct
 {
@@ -53,25 +55,29 @@ static void cmd_info(const command_t *cmd)
     device_info_t info;
     device_get_info(&info);
 
-    printf("project: %s\n", DEVICE_PROJECT);
-    printf("repo: %s\n", DEVICE_REPO);
+    printf("project: %s\n", FIRMWARE_PROJECT);
+    printf("repo: %s\n", FIRMWARE_REPO);
     printf("board: %s\n", info.board_type);
     printf("serial: %s\n", info.serial_number);
     printf("chip: manufacturer 0x%03x, part 0x%04x, revision %u\n", (unsigned)info.manufacturer, (unsigned)info.part, (unsigned)info.revision);
     printf("pico-sdk: %s\n", info.sdk_version);
 }
 
-static void cmd_uptime(const command_t *cmd) { (void)cmd; printf("uptime: %llu ms\n", time_us_64() / 1000); }
+static void cmd_uptime(const command_t *cmd) { (void)cmd; printf("uptime: %llu ms\n", systime_ms()); }
 
 static void cmd_profiling(const command_t *cmd)
 {
     (void)cmd;
+    #if PROFILING_ENABLED
     for (uint32_t i = 0; i < PROFILING_MAX_STOPWATCHES; i++) {
         profiling_result_t res;
         if (profiling_get(i, &res)) {
             printf("%-10s count %-8u mean %.2f us  max %u us\n", res.name, (unsigned)res.count, res.mean_us, (unsigned)res.max_us);
         }
     }
+    #else
+    printf("profiling is disabled in this build\n");
+    #endif
 }
 
 static void cmd_profiling_reset(const command_t *cmd)
@@ -91,11 +97,8 @@ static void cmd_pi_start(const command_t *cmd)
         terms = (uint32_t)val;
     }
 
-    if (pi_task_start(terms)) {
-        printf("pi: started, %u terms\n", (unsigned)terms);
-    } else {
-        printf("error: pi is busy\n");
-    }
+    if (pi_task_start(terms)) printf("pi: started, %u terms\n", (unsigned)terms);
+    else printf("error: pi is busy\n");
 }
 
 static void cmd_pi(const command_t *cmd) { (void)cmd; printf("%s", pi_task_get_result()); }

@@ -1,7 +1,6 @@
-#include "stdio-text-protocol.h"
+#include "stdio-text-protocol/stdio-text-protocol.h"
 #include "pico/stdlib.h"
 #include <stdio.h>
-#include <string.h>
 #include <stddef.h>
 
 static char line[STDIO_TEXT_PROTOCOL_LINE_SIZE];
@@ -19,20 +18,14 @@ const command_t *stdio_text_protocol_handle(void)
 {
     int symbol = getchar_timeout_us(0);
 
-    if (symbol == PICO_ERROR_TIMEOUT)
-    {
-        return NULL;
-    }
+    if (symbol == PICO_ERROR_TIMEOUT) return NULL;
 
     if (symbol == '\r' || symbol == '\n')
     {
         putchar('\n');
         line[line_length] = '\0';
 
-        if (line_length == 0 && !line_truncated)
-        {
-            return NULL; // пустая строка
-        }
+        if (line_length == 0 && !line_truncated) return NULL;
 
         command.truncated = line_truncated;
         command.argc = 0;
@@ -44,18 +37,9 @@ const command_t *stdio_text_protocol_handle(void)
             while (*p == ' ') p++;
             if (!*p) break;
 
-            if (command.name == NULL)
-            {
-                command.name = p;
-            }
-            else if (command.argc < STDIO_TEXT_PROTOCOL_MAX_ARGS)
-            {
-                command.argv[command.argc++] = p;
-            }
-            else
-            {
-                command.truncated = true;
-            }
+            if (command.name == NULL) command.name = p;
+            else if (command.argc < STDIO_TEXT_PROTOCOL_MAX_ARGS) command.argv[command.argc++] = p;
+            else command.truncated = true;
 
             while (*p && *p != ' ') p++;
             if (*p == ' ')
@@ -77,7 +61,7 @@ const command_t *stdio_text_protocol_handle(void)
         return &command;
     }
 
-    if (symbol == 0x08 || symbol == 0x7f) // Backspace
+    if (symbol == 0x08 || symbol == 0x7f)
     {
         if (line_length > 0)
         {
@@ -94,10 +78,7 @@ const command_t *stdio_text_protocol_handle(void)
             line[line_length++] = (char)symbol;
             putchar(symbol);
         }
-        else
-        {
-            line_truncated = true;
-        }
+        else line_truncated = true;
     }
 
     return NULL;
