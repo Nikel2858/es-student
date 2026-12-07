@@ -1,0 +1,16 @@
+задание: 2.1.5
+проект: 211-command-usb
+устройство: 2e8a:000a
+серийный номер: E6614C775B123456
+порт: COM7
+начало: 2026-05-18T14:10:00
+   0.000 --> dev_info
+   0.012 <-- dev_info
+   0.015 <-- dbg read_line:95 got dev_info
+   0.020 <-- struct          address     size offset value
+   0.022 <-- device_card     0x20000f40     20
+   0.024 <-- - version       0x20000f40     4      0 0x00010000
+   0.026 <-- - name          0x20000f44    13      4 es-cmd-usb
+   0.028 <-- - revision      0x20000f51     1     17 2
+   0.030 <-- fields 18, sizeof 20, padding 2
+итог: отправлено команд 1
