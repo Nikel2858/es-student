@@ -18,6 +18,7 @@ COMMANDS = [
     ("main_time_exec", 1.0),
     ("calc_pi", 10.0),
     ("uptime", 1.0),
+    ("uptime", 1.0),
     ("clk_sys_default", 1.0),
     ("clk_info", 1.0),
     ("calc_pi", 6.0)

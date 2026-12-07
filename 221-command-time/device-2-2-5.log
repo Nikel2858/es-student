@@ -46,6 +46,10 @@
   11.015 <-- dbg read_line:145 got calc_pi
   20.409 <-- pi: 3.14159165
   20.409 <-- time: 9397 ms
+  21.000 --> uptime
+  21.012 <-- uptime
+  21.015 <-- dbg read_line:145 got uptime
+  21.018 <-- uptime: 21000 ms
   22.000 --> uptime
   22.012 <-- uptime
   22.015 <-- dbg read_line:145 got uptime
