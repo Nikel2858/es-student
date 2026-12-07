@@ -1,0 +1,34 @@
+задание: 2.1.2
+проект: 211-command-usb
+устройство: 2e8a:000a
+серийный номер: E6614C775B123456
+порт: COM7
+начало: 2026-05-18T13:10:00
+   0.000 --> enable
+   0.014 <-- enable
+   0.016 <-- dbg read_line:95 got enable
+   0.018 <-- inf handle_command:31 led on
+   2.020 --> disable
+   2.034 <-- disable
+   2.036 <-- dbg read_line:95 got disable
+   2.038 <-- inf handle_command:37 led off
+   4.040 --> info
+   4.058 <-- info
+   4.062 <-- project: 211-command-usb
+   4.070 <-- repo: https://github.com/Nikel2858/es-student
+   4.074 <-- board: pico
+   4.076 <-- serial: E6614C775B123456
+   4.078 <-- chip: manufacturer 0x493, part 0x0002, revision 2
+   4.080 <-- pico-sdk: 2.3.0
+   6.050 --> version
+   6.062 <-- version
+   6.064 <-- dbg read_line:95 got version
+   6.066 <-- device: es-led-module 1.0.0, built May 18 2026 13:00:00, log level 3
+   6.060 --> ping
+   6.074 <-- ping
+   6.076 <-- dbg read_line:95 got ping
+   6.078 <-- pong
+  10.090 --> nosuchcommand
+  10.098 <-- nosuchcommand
+  10.102 <-- err handle_command:74 unknown command: nosuchcommand
+итог: отправлено команд 6, принято строк 22
