@@ -5,6 +5,7 @@
 #include "button-task/button-task.h"
 #include "pi-task/pi-task.h"
 #include "edge-task/edge-task.h"
+#include "uart-task/uart-task.h"
 #include "device/device.h"
 #include "profiling/profiling.h"
 #include "systime/systime.h"
@@ -13,6 +14,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stddef.h>
+#include <ctype.h>
 
 static void print_led_state(void)
 {
@@ -118,6 +120,62 @@ static void cmd_edge(const command_t *cmd)
     }
 }
 
+static void print_bytes(const uint8_t *data, size_t size)
+{
+    for (size_t i = 0; i < size; i++) {
+        char c = (char)data[i];
+        if (isprint((unsigned char)c)) putchar(c);
+        else putchar('.');
+    }
+}
+
+static void print_errors(uint32_t errors)
+{
+    if (errors == 0) {
+        printf("err: none\n");
+        return;
+    }
+    printf("err:");
+    if (errors & PLATFORM_UART_FE) printf(" FE");
+    if (errors & PLATFORM_UART_PE) printf(" PE");
+    if (errors & PLATFORM_UART_BE) printf(" BE");
+    if (errors & PLATFORM_UART_OE) printf(" OE");
+    printf("\n");
+}
+
+static void print_echo(const uint8_t *data, size_t size, uint32_t errors)
+{
+    printf("rx: ");
+    print_bytes(data, size);
+    printf(" ");
+    print_errors(errors);
+}
+
+static void cmd_loop(const command_t *cmd)
+{
+    if (cmd->argc != 1) { printf("error: usage loop internal|pins\n"); return; }
+    if (strcmp(cmd->argv[0], "internal") == 0) {
+        platform_uart_loop_set(true);
+        printf("loop: internal\n");
+    } else if (strcmp(cmd->argv[0], "pins") == 0) {
+        platform_uart_loop_set(false);
+        printf("loop: pins\n");
+    } else {
+        printf("error: usage loop internal|pins\n");
+    }
+}
+
+static void cmd_echo(const command_t *cmd)
+{
+    if (cmd->argc != 1) { printf("error: usage echo <text>\n"); return; }
+    const char *text = cmd->argv[0];
+    size_t len = strlen(text);
+    if (len > 32) { printf("error: text longer than 32\n"); return; }
+    if (!uart_task_start(PLATFORM_UART0, PLATFORM_UART0, (const uint8_t*)text, len, print_echo)) {
+        printf("error: uart is busy\n");
+    }
+}
+
 const api_command_t api_commands[] = {
     { "help", "list of commands", NULL },
     { "info", "device passport", cmd_info },
@@ -132,6 +190,8 @@ const api_command_t api_commands[] = {
     { "pi_start", "start pi calculation: pi_start [terms]", cmd_pi_start },
     { "pi", "get pi result", cmd_pi },
     { "edge", "rise and fall of the RC line: edge pp|od", cmd_edge },
+    { "loop", "UART0 loopback: loop internal|pins", cmd_loop },
+    { "echo", "text through UART0 and back: echo <text>", cmd_echo },
 };
 
 const uint32_t api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);
