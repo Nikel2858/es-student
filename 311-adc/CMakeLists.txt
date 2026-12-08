@@ -30,7 +30,6 @@ add_library(logic STATIC
     logic/led-task/led-task.c
     logic/button-task/button-task.c
     logic/pi-task/pi-task.c
-    logic/telemetry-task/telemetry-task.c
 )
 target_include_directories(logic PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/logic
@@ -60,6 +59,8 @@ target_link_libraries(${PROJECT_NAME}
     profiling
     systime
     device
+    pico_stdlib
+    hardware_adc
 )
 
 target_compile_definitions(profiling PUBLIC
