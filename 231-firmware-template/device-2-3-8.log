@@ -37,24 +37,21 @@
    2.000 --> led_disable
    2.012 <-- led_disable
    2.015 <-- led: off, period 1000 ms
-   2.500 --> led_blink
-   2.512 <-- led_blink
-   2.515 <-- led: blink, period 1000 ms
-   3.000 --> led_period 2000
-   3.012 <-- led_period
+   2.500 --> led_period 2000
+   2.512 <-- led_period
+   2.515 <-- led: off, period 2000 ms
+   3.000 --> led_blink
+   3.012 <-- led_blink
    3.015 <-- led: blink, period 2000 ms
-   3.500 --> led_period
+   3.500 --> led_period 0
    3.512 <-- led_period
-   3.515 <-- error: usage led_period <period_ms>
-   4.000 --> led_period 0
+   3.515 <-- error: period_ms must be greater than 0
+   4.000 --> led_period 5x
    4.012 <-- led_period
-   4.015 <-- error: period_ms must be greater than 0
-   4.500 --> led_period 5x
-   4.512 <-- led_period
-   4.515 <-- error: usage led_period <period_ms>
-   4.700 --> aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-   4.712 <-- aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-   4.715 <-- error: command longer than 63 characters or 4 arguments
+   4.015 <-- error: usage led_period <period_ms>
+   4.500 --> aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   4.512 <-- aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+   4.515 <-- error: command longer than 63 characters or 4 arguments
    5.000 --> led_period 1 2 3 4 5
    5.012 <-- led_period
    5.015 <-- error: command longer than 63 characters or 4 arguments
@@ -110,13 +107,13 @@
   18.019 <-- led        count 0          mean 0.00 us   max 0 us
   18.021 <-- button     count 0          mean 0.00 us   max 0 us
   18.023 <-- pi         count 0          mean 0.00 us   max 0 us
-  18.500 --> unknown_cmd
-  18.512 <-- unknown_cmd
-  18.515 <-- error: unknown command 'unknown_cmd', try help
-  19.000 --> pi_start 100000
-  19.012 <-- pi_start
-  19.015 <-- pi: started, 100000 terms
-  19.500 --> pi
-  19.600 <-- pi
-  19.600 <-- pi: 3.141582654 in 475 ms
+  18.500 --> pi_start 100000
+  18.512 <-- pi_start
+  18.515 <-- pi: started, 100000 terms
+  19.000 --> pi
+  19.500 <-- pi
+  19.500 <-- pi: 3.141582654 in 475 ms
+  20.000 --> unknown_cmd
+  20.012 <-- unknown_cmd
+  20.015 <-- error: unknown command 'unknown_cmd', try help
 итог: отправлено кадров 36

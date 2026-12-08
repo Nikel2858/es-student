@@ -83,7 +83,8 @@ static void cmd_profiling_reset(const command_t *cmd)
 static void cmd_pi_start(const command_t *cmd)
 {
     uint32_t terms = 1000000;
-    if (cmd->argc > 0) {
+    if (cmd->argc > 1) { printf("error: usage pi_start [terms]\n"); return; }
+    if (cmd->argc == 1) {
         char *end;
         unsigned long val = strtoul(cmd->argv[0], &end, 10);
         if (*end != '\0') { printf("error: usage pi_start [terms]\n"); return; }
