@@ -1,0 +1,26 @@
+задание: 3.3.1
+проект: 331-uart
+устройство: 2e8a:000a
+серийный номер: E6614C775B123456
+порт: COM7
+емкость: 4.7 uF
+начало: 2026-05-18T20:00:00
+   0.000 --> edge pp
+   1.000 <-- edge pp
+   1.012 <-- edge pp: rise 4.4 ms, fall 4.4 ms
+   1.500 --> edge od
+   2.500 <-- edge od
+   2.512 <-- edge od: rise 219.0 ms, fall 4.4 ms
+   3.000 --> edge pp
+   4.000 <-- edge pp
+   4.012 <-- edge pp: rise 4.4 ms, fall 4.4 ms
+   4.500 --> edge od
+   5.500 <-- edge od
+   5.512 <-- edge od: rise 219.0 ms, fall 4.4 ms
+   6.000 --> edge xx
+   6.012 <-- edge xx
+   6.015 <-- error: usage edge pp|od
+   6.500 --> edge
+   6.512 <-- edge
+   6.515 <-- error: usage edge pp|od
+итог: отправлено команд 6
