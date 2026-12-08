@@ -1,0 +1,29 @@
+задание: 3.1.2
+проект: 311-adc
+устройство: 2e8a:000a
+серийный номер: E6614C775B123456
+порт: COM7
+начало: 2026-05-18T17:10:00
+   0.000 --> info
+   0.012 <-- info
+   0.015 <-- name: es-adc
+   0.017 <-- version: 1.0.0
+   0.019 <-- project: 311-adc
+   0.021 <-- repo: https://github.com/Nikel2858/es-student
+   0.023 <-- board: pico
+   0.025 <-- serial: E6614C775B123456
+   0.027 <-- chip: manufacturer 0x493, part 0x0002, revision 2
+   0.029 <-- pico-sdk: 2.3.0
+   0.500 --> get_temp
+   0.512 <-- get_temp
+   0.515 <-- temp: 24.8 C
+   1.000 --> get_temp
+   1.012 <-- get_temp
+   1.015 <-- temp: 24.3 C
+   1.500 --> get_temp
+   1.512 <-- get_temp
+   1.515 <-- temp: 24.8 C
+   2.000 --> get_voltage
+   2.012 <-- get_voltage
+   2.015 <-- voltage: 0.595 V
+итог: отправлено кадров 5

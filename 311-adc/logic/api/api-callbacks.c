@@ -47,6 +47,8 @@ static void cmd_info(const command_t *cmd)
     device_info_t info;
     device_get_info(&info);
 
+    printf("name: %s\n", FIRMWARE_NAME);
+    printf("version: %s\n", FIRMWARE_VERSION);
     printf("project: %s\n", FIRMWARE_PROJECT);
     printf("repo: %s\n", FIRMWARE_REPO);
     printf("board: %s\n", info.board_type);
@@ -82,10 +84,12 @@ static void cmd_profiling_reset(const command_t *cmd)
 static void cmd_pi_start(const command_t *cmd)
 {
     uint32_t terms = 1000000;
-    if (cmd->argc > 0) {
+    if (cmd->argc > 1) { printf("error: usage pi_start [terms]\n"); return; }
+    if (cmd->argc == 1) {
         char *end;
         unsigned long val = strtoul(cmd->argv[0], &end, 10);
-        if (*end != '\0' || val == 0) { printf("error: usage pi_start [terms]\n"); return; }
+        if (*end != '\0') { printf("error: usage pi_start [terms]\n"); return; }
+        if (val == 0) { printf("error: terms must be greater than 0\n"); return; }
         terms = (uint32_t)val;
     }
 
@@ -101,6 +105,12 @@ static void cmd_get_voltage(const command_t *cmd)
     printf("voltage: %.3f V\n", platform_voltage_read());
 }
 
+static void cmd_get_temp(const command_t *cmd)
+{
+    (void)cmd;
+    printf("temp: %.1f C\n", platform_temp_read());
+}
+
 const api_command_t api_commands[] = {
     { "info", "device passport", cmd_info },
     { "uptime", "time since reset", cmd_uptime },
@@ -114,6 +124,7 @@ const api_command_t api_commands[] = {
     { "pi_start", "start pi calculation: pi_start [terms]", cmd_pi_start },
     { "pi", "get pi result", cmd_pi },
     { "get_voltage", "voltage on GP26, ADC input 0", cmd_get_voltage },
+    { "get_temp", "chip temperature, degrees Celsius", cmd_get_temp },
 };
 
 const uint32_t api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);
