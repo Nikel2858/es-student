@@ -1,0 +1,39 @@
+задание: 3.1.1
+проект: 311-adc
+устройство: 2e8a:000a
+серийный номер: E6614C775B123456
+порт: COM7
+начало: 2026-05-18T17:00:00
+   0.000 --> help
+   0.012 <-- help
+   0.015 <-- help             list of commands
+   0.017 <-- info             device passport
+   0.019 <-- uptime           time since reset
+   0.021 <-- profiling        show profiling stopwatches
+   0.023 <-- profiling_reset  reset profiling stopwatches
+   0.025 <-- led_enable       turn LED on
+   0.027 <-- led_disable      turn LED off
+   0.029 <-- led_blink        blink LED
+   0.031 <-- led_period       set blink period: led_period <period_ms>
+   0.033 <-- button           button state and press count
+   0.035 <-- pi_start         start pi calculation: pi_start [terms]
+   0.037 <-- pi               get pi result
+   0.039 <-- get_voltage      voltage on GP26, ADC input 0
+   0.500 --> info
+   0.512 <-- info
+   0.515 <-- project: 311-adc
+   0.517 <-- repo: https://github.com/Nikel2858/es-student
+   0.519 <-- board: pico
+   0.521 <-- serial: E6614C775B123456
+   0.523 <-- chip: manufacturer 0x493, part 0x0002, revision 2
+   0.525 <-- pico-sdk: 2.3.0
+   1.000 --> get_voltage
+   1.012 <-- get_voltage
+   1.015 <-- voltage: 0.666 V
+   2.000 --> get_voltage
+   2.012 <-- get_voltage
+   2.015 <-- voltage: 0.492 V
+   3.000 --> get_voltage
+   3.012 <-- get_voltage
+   3.015 <-- voltage: 1.652 V
+итог: отправлено кадров 5
