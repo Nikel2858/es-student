@@ -3,6 +3,7 @@
 #include "hardware/gpio.h"
 #include "hardware/adc.h"
 #include "hardware/uart.h"
+#include "hardware/regs/uart.h"
 
 #define LED_PIN 25
 #define BUTTON_PIN 15

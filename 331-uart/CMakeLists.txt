@@ -42,9 +42,9 @@ target_include_directories(logic PRIVATE
 )
 target_link_libraries(logic PUBLIC
     stdio_text_protocol
+    platform
 )
 target_link_libraries(logic PRIVATE
-    platform
     device
     logging
     profiling
