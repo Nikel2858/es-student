@@ -1,4 +1,5 @@
 #include "block-task.h"
+#include <stddef.h>
 #include "platform/platform.h"
 
 static uint32_t expected_count;
@@ -15,7 +16,7 @@ bool block_task_start(uint32_t count, block_task_callback_t on_block)
 
 void block_task_handle(void)
 {
-    if (!callback || !platform_block_done()) return;
+    if (callback == NULL || !platform_block_done()) return;
 
     block_task_callback_t cb = callback;
     callback = NULL;

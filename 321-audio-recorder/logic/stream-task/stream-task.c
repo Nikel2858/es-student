@@ -1,4 +1,5 @@
 #include "stream-task.h"
+#include <stddef.h>
 #include "platform/platform.h"
 
 static stream_state_t state;
