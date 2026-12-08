@@ -9,32 +9,9 @@
    0.015 <-- help             list of commands
    0.017 <-- info             device passport
    0.019 <-- uptime           time since reset
-   0.021 <-- profiling        show profiling stopwatches
-   0.023 <-- profiling_reset  reset profiling stopwatches
-   0.025 <-- led_enable       turn LED on
-   0.027 <-- led_disable      turn LED off
-   0.029 <-- led_blink        blink LED
-   0.031 <-- led_period       set blink period: led_period <period_ms>
-   0.033 <-- button           button state and press count
-   0.035 <-- pi_start         start pi calculation: pi_start [terms]
-   0.037 <-- pi               get pi result
-   0.039 <-- get_voltage      voltage on GP26, ADC input 0
-   0.041 <-- get_temp         chip temperature, degrees Celsius
-   0.043 <-- tm_start         start telemetry: tm_start [<period_ms>]
-   0.045 <-- tm_stop          stop telemetry
-   0.047 <-- charge_on        start charging RC circuit
-   0.049 <-- charge_off       stop charging RC circuit
-   0.051 <-- timer_blink_start blink led by timer: timer_blink_start <period_ms>
-   0.053 <-- timer_blink_stop stop timer blink, number of toggles
-   0.055 <-- cap_start        start capture: cap_start <N> <period_us>
-   0.057 <-- cap_dump         dump capture samples
-   0.059 <-- dma_cap          capture block via DMA: dma_cap <N>
-   0.061 <-- stream_start     start audio stream: stream_start [8|16]
-   0.063 <-- stream_stop      stop audio stream
-   0.065 <-- generate_tone    generate tone: generate_tone <Hz>
-   0.067 <-- wdt_enable       enable watchdog: wdt_enable <timeout_ms>
-   0.069 <-- hang             hang superloop
-   0.071 <-- reset_reason     reason for last reset
+   0.021 <-- wdt_enable       enable watchdog: wdt_enable <timeout_ms>
+   0.023 <-- hang             hang superloop
+   0.025 <-- reset_reason     reason for last reset
    0.500 --> info
    0.512 <-- info
    0.515 <-- name: es-recorder
@@ -63,10 +40,10 @@
    5.500 --> hang
    5.512 <-- hang
    5.515 <-- hang: superloop stopped
-   7.600 --> reset_reason
-   7.612 <-- reset_reason
-   7.615 <-- reset: watchdog, restarts 1
-   8.000 --> uptime
-   8.012 <-- uptime
-   8.015 <-- uptime: 1666 ms
+   9.600 --> reset_reason
+   9.612 <-- reset_reason
+   9.615 <-- reset: watchdog, restarts 1
+  10.000 --> uptime
+  10.012 <-- uptime
+  10.015 <-- uptime: 1666 ms
 итог: отправлено кадров 10
