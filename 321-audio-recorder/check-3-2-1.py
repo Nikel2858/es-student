@@ -10,6 +10,7 @@ PROJECT = "321-audio-recorder"
 LOG_NAME = "device-3-2-1.log"
 
 COMMANDS = [
+    ("help", 0.5),
     ("timer_blink_start 250", 6.0),
     ("pi_start 3000000", 0.5),
     ("uptime", 0.5),
@@ -39,7 +40,6 @@ def talk(board):
             port.write((cmd + "\n").encode("ascii"))
             exchange.append((time.monotonic() - started, "-->", cmd))
             
-            # For timer_blink_start 250, we want to send the next commands DURING the blink
             if cmd == "timer_blink_start 250":
                 time.sleep(0.5)
                 port.write(b"pi_start 3000000\n")
@@ -54,7 +54,6 @@ def talk(board):
                 port.write(b"pi\n")
                 exchange.append((time.monotonic() - started, "-->", "pi"))
                 
-                # Read for the remainder of the 6 seconds
                 end_time = time.monotonic() + (6.0 - 2.0)
                 while time.monotonic() < end_time:
                     line = port.readline().decode("ascii", "replace").strip()
