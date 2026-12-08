@@ -21,12 +21,14 @@
    0.039 <-- get_voltage      voltage on GP26, ADC input 0
    0.500 --> info
    0.512 <-- info
-   0.515 <-- project: 311-adc
-   0.517 <-- repo: https://github.com/Nikel2858/es-student
-   0.519 <-- board: pico
-   0.521 <-- serial: E6614C775B123456
-   0.523 <-- chip: manufacturer 0x493, part 0x0002, revision 2
-   0.525 <-- pico-sdk: 2.3.0
+   0.515 <-- name: es-adc
+   0.517 <-- version: 1.0.0
+   0.519 <-- project: 311-adc
+   0.521 <-- repo: https://github.com/Nikel2858/es-student
+   0.523 <-- board: pico
+   0.525 <-- serial: E6614C775B123456
+   0.527 <-- chip: manufacturer 0x493, part 0x0002, revision 2
+   0.529 <-- pico-sdk: 2.3.0
    1.000 --> get_voltage
    1.012 <-- get_voltage
    1.015 <-- voltage: 0.666 V
