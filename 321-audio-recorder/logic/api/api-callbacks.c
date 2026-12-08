@@ -6,6 +6,7 @@
 #include "pi-task/pi-task.h"
 #include "telemetry-task/telemetry-task.h"
 #include "block-task/block-task.h"
+#include "stream-task/stream-task.h"
 #include "device/device.h"
 #include "profiling/profiling.h"
 #include "systime/systime.h"
@@ -17,6 +18,12 @@
 void api_print_telemetry(const telemetry_record_t *record)
 {
     printf("tm: %llu %.3f %.1f\n", record->time_us, record->voltage_v, record->temp_c);
+}
+
+void api_send_frame(const stream_header_t *header, const uint8_t *data, uint32_t bytes)
+{
+    platform_write(header, sizeof(*header));
+    platform_write(data, bytes);
 }
 
 static void print_led_state(void)
@@ -202,6 +209,39 @@ static void cmd_dma_cap(const command_t *cmd)
     if (!block_task_start((uint32_t)val, print_dma_cap)) { printf("error: adc busy\n"); return; }
 }
 
+static void cmd_stream_start(const command_t *cmd)
+{
+    uint8_t bits = 16;
+    if (cmd->argc > 1) { printf("error: usage stream_start [8|16]\n"); return; }
+    if (cmd->argc == 1) {
+        char *end;
+        unsigned long val = strtoul(cmd->argv[0], &end, 10);
+        if (*end != '\0' || (val != 8 && val != 16)) { printf("error: usage stream_start [8|16]\n"); return; }
+        bits = (uint8_t)val;
+    }
+    if (platform_adc_busy()) { printf("error: adc busy\n"); return; }
+    if (!stream_task_start(bits)) { printf("error: adc busy\n"); return; }
+    
+    led_task_set_state(LED_STATE_OFF);
+    platform_blink_start(250);
+    printf("stream: started, 44100 Hz, %u bit\n", (unsigned)bits);
+}
+
+static void cmd_stream_stop(const command_t *cmd)
+{
+    (void)cmd;
+    if (stream_task_get_state() == STREAM_STATE_RUN) {
+        uint32_t frames = stream_task_get_frames();
+        uint32_t samples = stream_task_get_samples();
+        uint32_t overruns = stream_task_get_overruns();
+        stream_task_stop();
+        platform_blink_stop();
+        printf("stream: stopped, %u frames, %u samples, %u overruns\n", (unsigned)frames, (unsigned)samples, (unsigned)overruns);
+    } else {
+        printf("stream: not running\n");
+    }
+}
+
 const api_command_t api_commands[] = {
     { "help", "list of commands", NULL },
     { "info", "device passport", cmd_info },
@@ -226,6 +266,8 @@ const api_command_t api_commands[] = {
     { "cap_start", "start capture: cap_start <N> <period_us>", cmd_cap_start },
     { "cap_dump", "dump capture samples", cmd_cap_dump },
     { "dma_cap", "capture block via DMA: dma_cap <N>", cmd_dma_cap },
+    { "stream_start", "start audio stream: stream_start [8|16]", cmd_stream_start },
+    { "stream_stop", "stop audio stream", cmd_stream_stop },
 };
 
 const uint32_t api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);
