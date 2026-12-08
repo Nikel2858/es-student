@@ -106,17 +106,8 @@ static void cmd_pi_start(const command_t *cmd)
 
 static void cmd_pi(const command_t *cmd) { (void)cmd; printf("%s", pi_task_get_result()); }
 
-static void cmd_get_voltage(const command_t *cmd)
-{
-    (void)cmd;
-    printf("voltage: %.3f V\n", platform_voltage_read());
-}
-
-static void cmd_get_temp(const command_t *cmd)
-{
-    (void)cmd;
-    printf("temp: %.1f C\n", platform_temp_read());
-}
+static void cmd_get_voltage(const command_t *cmd) { (void)cmd; printf("voltage: %.3f V\n", platform_voltage_read()); }
+static void cmd_get_temp(const command_t *cmd) { (void)cmd; printf("temp: %.1f C\n", platform_temp_read()); }
 
 static void cmd_tm_start(const command_t *cmd)
 {
@@ -128,20 +119,14 @@ static void cmd_tm_start(const command_t *cmd)
         if (*end != '\0') { printf("error: usage tm_start [<period_ms>]\n"); return; }
         period = (uint32_t)val;
     }
-    
-    if (telemetry_task_start(period)) {
-        printf("telemetry: started, period %u ms\n", (unsigned)period);
-    } else {
-        printf("error: period_ms must be at least 10\n");
-    }
+    if (telemetry_task_start(period)) printf("telemetry: started, period %u ms\n", (unsigned)period);
+    else printf("error: period_ms must be at least 10\n");
 }
 
-static void cmd_tm_stop(const command_t *cmd)
-{
-    (void)cmd;
-    telemetry_task_stop();
-    printf("telemetry: stopped\n");
-}
+static void cmd_tm_stop(const command_t *cmd) { (void)cmd; telemetry_task_stop(); printf("telemetry: stopped\n"); }
+
+static void cmd_charge_on(const command_t *cmd) { (void)cmd; platform_charge_set(true); printf("charge: on\n"); }
+static void cmd_charge_off(const command_t *cmd) { (void)cmd; platform_charge_set(false); printf("charge: off\n"); }
 
 const api_command_t api_commands[] = {
     { "help", "list of commands", NULL },
@@ -160,6 +145,8 @@ const api_command_t api_commands[] = {
     { "get_temp", "chip temperature, degrees Celsius", cmd_get_temp },
     { "tm_start", "start telemetry: tm_start [<period_ms>]", cmd_tm_start },
     { "tm_stop", "stop telemetry", cmd_tm_stop },
+    { "charge_on", "start charging RC circuit", cmd_charge_on },
+    { "charge_off", "stop charging RC circuit", cmd_charge_off },
 };
 
 const uint32_t api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);
