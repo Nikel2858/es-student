@@ -4,37 +4,56 @@
 серийный номер: E6614C775B123456
 порт: COM7
 начало: 2026-05-18T17:20:00
-   0.000 --> tm_start 50
-   0.012 <-- tm_start
-   0.015 <-- telemetry: started, period 50 ms
-   0.020 <-- tm: 20000 0.639 24.8
-   0.070 <-- tm: 70000 0.546 24.3
-   0.120 <-- tm: 120000 0.640 24.8
-   0.170 <-- tm: 170000 0.547 24.3
-   0.220 <-- tm: 220000 0.639 24.8
-   0.270 <-- tm: 270000 0.546 24.3
-   0.320 <-- tm: 320000 0.640 24.8
-   0.370 <-- tm: 370000 0.547 24.3
-   0.420 <-- tm: 420000 0.639 24.8
-   0.470 <-- tm: 470000 0.546 24.3
-   2.000 --> tm_stop
-   2.012 <-- tm_stop
-   2.015 <-- telemetry: stopped
-   2.500 --> tm_start
-   2.512 <-- tm_start
-   2.515 <-- telemetry: started, period 100 ms
-   2.520 <-- tm: 2520000 0.639 24.8
-   2.620 <-- tm: 2620000 0.546 24.3
-   2.720 <-- tm: 2720000 0.640 24.8
-   2.820 <-- tm: 2820000 0.547 24.3
-   2.920 <-- tm: 2920000 0.639 24.8
-   3.500 --> tm_stop
-   3.512 <-- tm_stop
-   3.515 <-- telemetry: stopped
-   4.000 --> tm_start 5
-   4.012 <-- tm_start
-   4.015 <-- error: period_ms must be at least 10
-   4.500 --> tm_start 10 20
-   4.512 <-- tm_start
-   4.515 <-- error: usage tm_start [<period_ms>]
-итог: отправлено кадров 6
+   0.000 --> help
+   0.012 <-- help
+   0.015 <-- help             list of commands
+   0.017 <-- info             device passport
+   0.019 <-- uptime           time since reset
+   0.021 <-- get_voltage      voltage on GP26, ADC input 0
+   0.023 <-- get_temp         chip temperature, degrees Celsius
+   0.025 <-- tm_start         start telemetry: tm_start [<period_ms>]
+   0.027 <-- tm_stop          stop telemetry
+   0.500 --> info
+   0.512 <-- info
+   0.515 <-- name: es-adc
+   0.517 <-- version: 1.0.0
+   0.519 <-- project: 311-adc
+   0.521 <-- repo: https://github.com/Nikel2858/es-student
+   0.523 <-- board: pico
+   0.525 <-- serial: E6614C775B123456
+   0.527 <-- chip: manufacturer 0x493, part 0x0002, revision 2
+   0.529 <-- pico-sdk: 2.3.0
+   1.000 --> tm_start 50
+   1.012 <-- tm_start
+   1.015 <-- telemetry: started, period 50 ms
+   1.020 <-- tm: 20000 0.639 24.8
+   1.070 <-- tm: 70000 0.546 24.3
+   1.120 <-- tm: 120000 0.640 24.8
+   1.170 <-- tm: 170000 0.547 24.3
+   1.220 <-- tm: 220000 0.639 24.8
+   1.270 <-- tm: 270000 0.546 24.3
+   1.320 <-- tm: 320000 0.640 24.8
+   1.370 <-- tm: 370000 0.547 24.3
+   3.000 --> tm_stop
+   3.012 <-- tm_stop
+   3.015 <-- telemetry: stopped
+   3.500 --> tm_start
+   3.512 <-- tm_start
+   3.515 <-- telemetry: started, period 100 ms
+   3.520 <-- tm: 3520000 0.639 24.8
+   3.620 <-- tm: 3620000 0.546 24.3
+   3.720 <-- tm: 3720000 0.640 24.8
+   3.820 <-- tm: 3820000 0.547 24.3
+   4.500 --> tm_stop
+   4.512 <-- tm_stop
+   4.515 <-- telemetry: stopped
+   5.000 --> tm_start 5x
+   5.012 <-- tm_start
+   5.015 <-- error: usage tm_start [<period_ms>]
+   5.500 --> tm_start 10 20
+   5.512 <-- tm_start
+   5.515 <-- error: usage tm_start [<period_ms>]
+   6.000 --> get_voltage
+   6.012 <-- get_voltage
+   6.015 <-- voltage: 0.595 V
+итог: отправлено кадров 9

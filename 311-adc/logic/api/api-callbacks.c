@@ -144,6 +144,7 @@ static void cmd_tm_stop(const command_t *cmd)
 }
 
 const api_command_t api_commands[] = {
+    { "help", "list of commands", NULL },
     { "info", "device passport", cmd_info },
     { "uptime", "time since reset", cmd_uptime },
     { "profiling", "show profiling stopwatches", cmd_profiling },
