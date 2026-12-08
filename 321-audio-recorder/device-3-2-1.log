@@ -1,0 +1,44 @@
+задание: 3.2.1
+проект: 321-audio-recorder
+устройство: 2e8a:000a
+серийный номер: E6614C775B123456
+порт: COM7
+начало: 2026-05-18T18:00:00
+   0.000 --> timer_blink_start 250
+   0.012 <-- timer_blink_start
+   0.015 <-- timer_blink: started, period 250 ms
+   0.500 --> pi_start 3000000
+   0.512 <-- pi_start
+   0.515 <-- pi: started, 3000000 terms
+   1.000 --> uptime
+   1.012 <-- uptime
+   1.015 <-- uptime: 1000 ms
+   1.500 --> info
+   1.512 <-- info
+   1.515 <-- name: es-recorder
+   1.517 <-- version: 1.0.0
+   1.519 <-- project: 321-audio-recorder
+   1.521 <-- repo: https://github.com/Nikel2858/es-student
+   1.523 <-- board: pico
+   1.525 <-- serial: E6614C775B123456
+   1.527 <-- chip: manufacturer 0x493, part 0x0002, revision 2
+   1.529 <-- pico-sdk: 2.3.0
+   2.000 --> pi
+   2.012 <-- pi
+   2.015 <-- pi: running
+   6.000 --> timer_blink_stop
+   6.012 <-- timer_blink_stop
+   6.015 <-- timer_blink: stopped, 24 toggles
+   6.500 --> timer_blink_start 100
+   6.512 <-- timer_blink_start
+   6.515 <-- timer_blink: started, period 100 ms
+   8.500 --> timer_blink_stop
+   8.512 <-- timer_blink_stop
+   8.515 <-- timer_blink: stopped, 20 toggles
+   9.000 --> timer_blink_start 5
+   9.012 <-- timer_blink_start
+   9.015 <-- error: period_ms must be 10..60000
+   9.500 --> timer_blink_start
+   9.512 <-- timer_blink_start
+   9.515 <-- error: usage timer_blink_start <period_ms>
+итог: отправлено кадров 10
