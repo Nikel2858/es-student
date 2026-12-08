@@ -5,6 +5,7 @@
 #include "button-task/button-task.h"
 #include "pi-task/pi-task.h"
 #include "telemetry-task/telemetry-task.h"
+#include "block-task/block-task.h"
 #include "device/device.h"
 #include "profiling/profiling.h"
 #include "systime/systime.h"
@@ -53,7 +54,6 @@ static void cmd_info(const command_t *cmd)
     (void)cmd;
     device_info_t info;
     device_get_info(&info);
-
     printf("name: %s\n", FIRMWARE_NAME);
     printf("version: %s\n", FIRMWARE_VERSION);
     printf("project: %s\n", FIRMWARE_PROJECT);
@@ -81,12 +81,7 @@ static void cmd_profiling(const command_t *cmd)
     #endif
 }
 
-static void cmd_profiling_reset(const command_t *cmd)
-{
-    (void)cmd;
-    profiling_reset();
-    printf("profiling reset\n");
-}
+static void cmd_profiling_reset(const command_t *cmd) { (void)cmd; profiling_reset(); printf("profiling reset\n"); }
 
 static void cmd_pi_start(const command_t *cmd)
 {
@@ -99,7 +94,6 @@ static void cmd_pi_start(const command_t *cmd)
         if (val == 0) { printf("error: terms must be greater than 0\n"); return; }
         terms = (uint32_t)val;
     }
-
     if (pi_task_start(terms)) printf("pi: started, %u terms\n", (unsigned)terms);
     else printf("error: pi is busy\n");
 }
@@ -136,7 +130,6 @@ static void cmd_tm_start(const command_t *cmd)
 }
 
 static void cmd_tm_stop(const command_t *cmd) { (void)cmd; telemetry_task_stop(); printf("telemetry: stopped\n"); }
-
 static void cmd_charge_on(const command_t *cmd) { (void)cmd; platform_charge_set(true); printf("charge: on\n"); }
 static void cmd_charge_off(const command_t *cmd) { (void)cmd; platform_charge_set(false); printf("charge: off\n"); }
 
@@ -146,22 +139,12 @@ static void cmd_timer_blink_start(const command_t *cmd)
     char *end;
     unsigned long val = strtoul(cmd->argv[0], &end, 10);
     if (*end != '\0') { printf("error: usage timer_blink_start <period_ms>\n"); return; }
-    
-    if (!platform_blink_start((uint32_t)val)) {
-        printf("error: period_ms must be 10..60000\n");
-        return;
-    }
-    
+    if (!platform_blink_start((uint32_t)val)) { printf("error: period_ms must be 10..60000\n"); return; }
     led_task_set_state(LED_STATE_OFF);
     printf("timer_blink: started, period %u ms\n", (unsigned)val);
 }
 
-static void cmd_timer_blink_stop(const command_t *cmd)
-{
-    (void)cmd;
-    uint32_t toggles = platform_blink_stop();
-    printf("timer_blink: stopped, %u toggles\n", (unsigned)toggles);
-}
+static void cmd_timer_blink_stop(const command_t *cmd) { (void)cmd; printf("timer_blink: stopped, %u toggles\n", (unsigned)platform_blink_stop()); }
 
 static void cmd_cap_start(const command_t *cmd)
 {
@@ -170,15 +153,9 @@ static void cmd_cap_start(const command_t *cmd)
     unsigned long count = strtoul(cmd->argv[0], &end1, 10);
     unsigned long period = strtoul(cmd->argv[1], &end2, 10);
     if (*end1 != '\0' || *end2 != '\0') { printf("error: usage cap_start <N> <period_us>\n"); return; }
-    if (count == 0 || count > PLATFORM_CAPTURE_MAX || period < 10) {
-        printf("error: N must be 1..2000, period_us at least 10\n");
-        return;
-    }
+    if (count == 0 || count > PLATFORM_CAPTURE_MAX || period < 10) { printf("error: N must be 1..2000, period_us at least 10\n"); return; }
     if (platform_adc_busy()) { printf("error: adc busy\n"); return; }
-    if (!platform_capture_start((uint32_t)count, (uint32_t)period)) {
-        printf("error: adc busy\n");
-        return;
-    }
+    if (!platform_capture_start((uint32_t)count, (uint32_t)period)) { printf("error: adc busy\n"); return; }
     printf("capture: started, %u samples, period %u us\n", (unsigned)count, (unsigned)period);
 }
 
@@ -188,18 +165,41 @@ static void cmd_cap_dump(const command_t *cmd)
     if (!platform_capture_done()) { printf("error: no capture\n"); return; }
     platform_capture_t capture;
     platform_capture_get(&capture);
-    
     printf("capture: %u samples, period %u us, interval %u..%u us, handler %.1f %%\n",
            (unsigned)capture.count, (unsigned)capture.period_us,
            (unsigned)capture.min_interval_us, (unsigned)capture.max_interval_us,
            capture.handler_percent);
-           
-    for (uint32_t i = 0; i < capture.count; i++)
-    {
+    for (uint32_t i = 0; i < capture.count; i++) {
         printf("cap: %u", (unsigned)capture.samples[i]);
         if ((i + 1) % 16 == 0 || i == capture.count - 1) printf("\n");
         else printf(" ");
     }
+}
+
+static void print_dma_cap(const uint16_t *samples, uint32_t count, uint32_t time_us)
+{
+    uint16_t min_v = 0xFFFF, max_v = 0;
+    uint32_t sum = 0;
+    for (uint32_t i = 0; i < count; i++) {
+        if (samples[i] < min_v) min_v = samples[i];
+        if (samples[i] > max_v) max_v = samples[i];
+        sum += samples[i];
+    }
+    float mean = (float)sum / count;
+    uint32_t expected = (uint32_t)(((uint64_t)count * 1000000ULL) / PLATFORM_SAMPLE_RATE_HZ);
+    printf("dma_cap: %u samples in %u us, expected %u us, min %u max %u mean %.1f\n",
+           (unsigned)count, (unsigned)time_us, (unsigned)expected, min_v, max_v, mean);
+}
+
+static void cmd_dma_cap(const command_t *cmd)
+{
+    if (cmd->argc != 1) { printf("error: usage dma_cap <N>\n"); return; }
+    char *end;
+    unsigned long val = strtoul(cmd->argv[0], &end, 10);
+    if (*end != '\0') { printf("error: usage dma_cap <N>\n"); return; }
+    if (val == 0 || val > PLATFORM_BLOCK_MAX) { printf("error: N must be 1..8192\n"); return; }
+    if (platform_adc_busy()) { printf("error: adc busy\n"); return; }
+    if (!block_task_start((uint32_t)val, print_dma_cap)) { printf("error: adc busy\n"); return; }
 }
 
 const api_command_t api_commands[] = {
@@ -225,6 +225,7 @@ const api_command_t api_commands[] = {
     { "timer_blink_stop", "stop timer blink, number of toggles", cmd_timer_blink_stop },
     { "cap_start", "start capture: cap_start <N> <period_us>", cmd_cap_start },
     { "cap_dump", "dump capture samples", cmd_cap_dump },
+    { "dma_cap", "capture block via DMA: dma_cap <N>", cmd_dma_cap },
 };
 
 const uint32_t api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);

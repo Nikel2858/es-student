@@ -1,0 +1,50 @@
+задание: 3.2.3
+проект: 321-audio-recorder
+устройство: 2e8a:000a
+серийный номер: E6614C775B123456
+порт: COM7
+начало: 2026-05-18T18:20:00
+   0.000 --> help
+   0.012 <-- help
+   0.015 <-- help             list of commands
+   0.017 <-- info             device passport
+   0.019 <-- uptime           time since reset
+   0.021 <-- profiling        show profiling stopwatches
+   0.023 <-- profiling_reset  reset profiling stopwatches
+   0.025 <-- led_enable       turn LED on
+   0.027 <-- led_disable      turn LED off
+   0.029 <-- led_blink        blink LED
+   0.031 <-- led_period       set blink period: led_period <period_ms>
+   0.033 <-- button           button state and press count
+   0.035 <-- pi_start         start pi calculation: pi_start [terms]
+   0.037 <-- pi               get pi result
+   0.039 <-- get_voltage      voltage on GP26, ADC input 0
+   0.041 <-- get_temp         chip temperature, degrees Celsius
+   0.043 <-- tm_start         start telemetry: tm_start [<period_ms>]
+   0.045 <-- tm_stop          stop telemetry
+   0.047 <-- charge_on        start charging RC circuit
+   0.049 <-- charge_off       stop charging RC circuit
+   0.051 <-- timer_blink_start blink led by timer: timer_blink_start <period_ms>
+   0.053 <-- timer_blink_stop stop timer blink, number of toggles
+   0.055 <-- cap_start        start capture: cap_start <N> <period_us>
+   0.057 <-- cap_dump         dump capture samples
+   0.059 <-- dma_cap          capture block via DMA: dma_cap <N>
+   0.500 --> dma_cap 1000
+   0.512 <-- dma_cap 1000
+   0.522 <-- dma_cap: 1000 samples in 22675 us, expected 22675 us, min 859 max 1319 mean 936.6
+   1.500 --> dma_cap 4410
+   1.512 <-- dma_cap 4410
+   1.622 <-- dma_cap: 4410 samples in 100001 us, expected 100000 us, min 852 max 1002 mean 930.8
+   2.500 --> dma_cap 8192
+   2.512 <-- dma_cap 8192
+   2.702 <-- dma_cap: 8192 samples in 185761 us, expected 185759 us, min 851 max 1154 mean 930.0
+   4.000 --> dma_cap 0
+   4.012 <-- dma_cap
+   4.015 <-- error: N must be 1..8192
+   4.500 --> dma_cap 9000
+   4.512 <-- dma_cap
+   4.515 <-- error: N must be 1..8192
+   5.000 --> dma_cap
+   5.012 <-- dma_cap
+   5.015 <-- error: usage dma_cap <N>
+итог: отправлено кадров 7
