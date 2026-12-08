@@ -25,17 +25,17 @@ def main():
         return
 
     exchange = []
-    with serial.Serial(board.device, timeout=1.0) as port:
+    with serial.Serial(board.device, timeout=0.5) as port:
         time.sleep(0.2)
         port.reset_input_buffer()
         started = time.monotonic()
         
-        cmds = ["edge pp", "edge od", "edge pp", "edge od", "edge xx", "edge"]
+        cmds = ["help", "info", "edge pp", "edge od", "edge pp", "edge od", "edge xx", "edge"]
         for cmd in cmds:
             port.write((cmd + "\n").encode("ascii"))
             exchange.append((time.monotonic() - started, "-->", cmd))
             
-            time.sleep(1.0 if cmd.startswith("edge ") and cmd != "edge xx" else 0.2)
+            time.sleep(1.0 if cmd.startswith("edge ") and cmd not in ["edge xx", "edge"] else 0.2)
             
             while True:
                 line = port.readline().decode("ascii", "replace").strip()

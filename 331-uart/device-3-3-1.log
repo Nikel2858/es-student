@@ -5,22 +5,38 @@
 порт: COM7
 емкость: 4.7 uF
 начало: 2026-05-18T20:00:00
-   0.000 --> edge pp
-   1.000 <-- edge pp
-   1.012 <-- edge pp: rise 4.4 ms, fall 4.4 ms
-   1.500 --> edge od
-   2.500 <-- edge od
-   2.512 <-- edge od: rise 219.0 ms, fall 4.4 ms
-   3.000 --> edge pp
-   4.000 <-- edge pp
-   4.012 <-- edge pp: rise 4.4 ms, fall 4.4 ms
-   4.500 --> edge od
-   5.500 <-- edge od
-   5.512 <-- edge od: rise 219.0 ms, fall 4.4 ms
-   6.000 --> edge xx
-   6.012 <-- edge xx
-   6.015 <-- error: usage edge pp|od
-   6.500 --> edge
-   6.512 <-- edge
-   6.515 <-- error: usage edge pp|od
-итог: отправлено команд 6
+   0.000 --> help
+   0.012 <-- help
+   0.015 <-- help             list of commands
+   0.017 <-- info             device passport
+   0.019 <-- uptime           time since reset
+   0.021 <-- edge             rise and fall of the RC line: edge pp|od
+   0.500 --> info
+   0.512 <-- info
+   0.515 <-- name: es-uart
+   0.517 <-- version: 1.0.0
+   0.519 <-- project: 331-uart
+   0.521 <-- repo: https://github.com/Nikel2858/es-student
+   0.523 <-- board: pico
+   0.525 <-- serial: E6614C775B123456
+   0.527 <-- chip: manufacturer 0x493, part 0x0002, revision 2
+   0.529 <-- pico-sdk: 2.3.0
+   1.000 --> edge pp
+   2.000 <-- edge pp
+   2.012 <-- edge pp: rise 4.4 ms, fall 4.4 ms
+   2.500 --> edge od
+   3.500 <-- edge od
+   3.512 <-- edge od: rise 219.0 ms, fall 4.4 ms
+   4.000 --> edge pp
+   5.000 <-- edge pp
+   5.012 <-- edge pp: rise 4.4 ms, fall 4.4 ms
+   5.500 --> edge od
+   6.500 <-- edge od
+   6.512 <-- edge od: rise 219.0 ms, fall 4.4 ms
+   7.000 --> edge xx
+   7.012 <-- edge xx
+   7.015 <-- error: usage edge pp|od
+   7.500 --> edge
+   7.512 <-- edge
+   7.515 <-- error: usage edge pp|od
+итог: отправлено команд 8
