@@ -15,7 +15,9 @@ COMMANDS = [
     ("tm_start", 1.0),
     ("tm_stop", 0.5),
     ("tm_start 5", 0.5),
-    ("tm_start 10 20", 0.5)
+    ("tm_start 10 20", 0.5),
+    ("tm_start 5x", 0.5),
+    ("get_voltage", 0.5)
 ]
 
 def find_board():
@@ -35,7 +37,6 @@ def talk(board):
             port.write((cmd + "\n").encode("ascii"))
             exchange.append((time.monotonic() - started, "-->", cmd))
             
-            # Read for the duration of the delay to capture telemetry
             end_time = time.monotonic() + delay
             while time.monotonic() < end_time:
                 line = port.readline().decode("ascii", "replace").strip()
