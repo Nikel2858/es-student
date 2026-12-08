@@ -15,6 +15,10 @@ uint32_t platform_blink_stop(void);
 
 bool platform_tone_set(uint32_t freq_hz);
 
+bool platform_watchdog_enable(uint32_t timeout_ms);
+void platform_watchdog_feed(void);
+bool platform_watchdog_caused_reset(uint32_t *restarts);
+
 #define PLATFORM_CAPTURE_MAX 2000
 #define PLATFORM_SAMPLE_RATE_HZ 44100
 #define PLATFORM_BLOCK_MAX 8192
