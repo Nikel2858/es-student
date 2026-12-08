@@ -243,6 +243,22 @@ static void cmd_stream_stop(const command_t *cmd)
     }
 }
 
+static void cmd_generate_tone(const command_t *cmd)
+{
+    if (cmd->argc != 1) { printf("error: usage generate_tone <Hz>\n"); return; }
+    char *end;
+    unsigned long val = strtoul(cmd->argv[0], &end, 10);
+    if (*end != '\0') { printf("error: usage generate_tone <Hz>\n"); return; }
+    
+    if (!platform_tone_set((uint32_t)val)) {
+        printf("error: Hz must be 0 or 20..20000\n");
+        return;
+    }
+    
+    if (val == 0) printf("tone: off\n");
+    else printf("tone: %u Hz\n", (unsigned)val);
+}
+
 const api_command_t api_commands[] = {
     { "help", "list of commands", NULL },
     { "info", "device passport", cmd_info },
@@ -269,6 +285,7 @@ const api_command_t api_commands[] = {
     { "dma_cap", "capture block via DMA: dma_cap <N>", cmd_dma_cap },
     { "stream_start", "start audio stream: stream_start [8|16]", cmd_stream_start },
     { "stream_stop", "stop audio stream", cmd_stream_stop },
+    { "generate_tone", "generate tone: generate_tone <Hz>", cmd_generate_tone },
 };
 
 const uint32_t api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);

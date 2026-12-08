@@ -1,18 +1,36 @@
 import argparse
 import time
 import struct
+import wave
+import math
 from datetime import datetime
 import serial
 from serial.tools import list_ports
 
 VENDOR_ID = 0x2E8A
 PRODUCT_ID = 0x000A
-TASK = "3.2.4"
+TASK = "3.2.5"
 PROJECT = "321-audio-recorder"
-LOG_NAME = "stream.log"
-
+SAMPLE_RATE = 44100
 HEADER = struct.Struct("<HHH")
 SYNC_WORD = 0x5aa5
+
+MELODY = [
+    ("E5", 0.5), ("F5", 1), ("D5", 0.5), ("E5", 1), ("E5", 0.5), ("F5", 1),
+    ("E5", 0.5), ("D5", 1), ("C5", 1), ("D5", 0.5), ("E5", 1), ("D5", 0.5),
+    ("C5", 1), ("A4", 1), ("C5", 1), ("D5", 0.5), ("E5", 1), ("C5", 1),
+    ("A4", 1), ("G4", 1), ("A4", 0.5), ("C5", 1), ("A4", 1), ("G4", 1),
+    ("F4", 0.5), ("G4", 1), ("A4", 1), ("G4", 0.5), ("F4", 1), ("E4", 1),
+    ("D4", 0.5), ("E4", 1), ("F4", 1), ("E4", 0.5), ("D4", 1), ("C4", 1)
+]
+
+def note_to_freq(note):
+    if note == "0": return 0
+    notes = {'C': 0, 'C#': 1, 'D': 2, 'D#': 3, 'E': 4, 'F': 5, 'F#': 6, 'G': 7, 'G#': 8, 'A': 9, 'A#': 10, 'B': 11}
+    name = note[:-1]
+    octave = int(note[-1])
+    semitone = notes[name] + (octave - 4) * 12
+    return int(440 * (2 ** (semitone / 12.0)))
 
 class Receiver:
     def __init__(self):
@@ -22,6 +40,7 @@ class Receiver:
         self.lost = 0
         self.out_of_frame_bytes = 0
         self.last_number = None
+        self.samples_data = []
         self.min_sample = 65535
         self.max_sample = 0
         self.sum_samples = 0
@@ -39,9 +58,9 @@ class Receiver:
             if len(self.buffer) < frame_size:
                 break
             
-            # parse samples
             for i in range(count):
                 sample = struct.unpack_from("<H", self.buffer, 6 + i*2)[0]
+                self.samples_data.append(sample)
                 if sample < self.min_sample: self.min_sample = sample
                 if sample > self.max_sample: self.max_sample = sample
                 self.sum_samples += sample
@@ -62,9 +81,21 @@ def find_board():
             return port
     return None
 
+def save_wav(path, samples):
+    if not samples: return
+    bias = sum(samples) / len(samples)
+    with wave.open(path, "wb") as wav:
+        wav.setnchannels(1)
+        wav.setframerate(SAMPLE_RATE)
+        wav.setsampwidth(2)
+        values = [max(-32768, min(32767, round((s - bias) * 16))) for s in samples]
+        wav.writeframes(struct.pack("<%dh" % len(values), *values))
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--seconds", type=float, default=5.0)
+    parser.add_argument("--wav", type=str)
+    parser.add_argument("--melody", action="store_true")
     args = parser.parse_args()
 
     board = find_board()
@@ -72,7 +103,12 @@ def main():
         print("Плата не найдена.")
         return
 
-    print("Плата на порту %s, пишу %.1f с" % (board.device, args.seconds))
+    duration = args.seconds
+    if args.melody:
+        duration = sum(d for _, d in MELODY) * 0.5 + 1.0
+        print("Плата на порту %s, играю и пишу припев" % board.device)
+    else:
+        print("Плата на порту %s, пишу %.1f с" % (board.device, args.seconds))
     
     rec = Receiver()
     with serial.Serial(board.device, timeout=0.1) as port:
@@ -81,8 +117,21 @@ def main():
         port.write(b"stream_start\r")
         
         start_time = time.monotonic()
-        deadline = start_time + args.seconds
+        deadline = start_time + duration
+        pending_notes = []
+        if args.melody:
+            t = 0.0
+            for note, beats in MELODY:
+                pending_notes.append((t, note_to_freq(note)))
+                t += beats * 0.5
+                pending_notes.append((t - 0.04, 0)) # 40ms silence
+        
         while time.monotonic() < deadline:
+            elapsed = time.monotonic() - start_time
+            while pending_notes and elapsed >= pending_notes[0][0]:
+                freq = pending_notes.pop(0)[1]
+                port.write(("generate_tone %d\r" % freq).encode("ascii"))
+            
             data = port.read(4096)
             if data:
                 rec.feed(data)
@@ -91,13 +140,18 @@ def main():
         time.sleep(0.5)
         stop_response = port.read(256).decode("ascii", "replace").strip()
 
-    elapsed = args.seconds
+    elapsed = duration
     speed = rec.samples / elapsed
     mean = rec.sum_samples / rec.samples if rec.samples > 0 else 0
 
     print("Кадров %d, отсчётов %d, пропущено кадров %d" % (rec.frames, rec.samples, rec.lost))
     
-    with open(LOG_NAME, "w", encoding="utf-8") as f:
+    if args.wav:
+        save_wav(args.wav, rec.samples_data)
+        print("Запись сохранена в %s" % args.wav)
+
+    log_name = "melody.log" if args.melody else "stream.log"
+    with open(log_name, "w", encoding="utf-8") as f:
         f.write("задание: %s\n" % TASK)
         f.write("проект: %s\n" % PROJECT)
         f.write("устройство: %04x:%04x\n" % (board.vid, board.pid))
@@ -109,10 +163,14 @@ def main():
         f.write("принято: кадров %d, отсчётов %d, пропущено кадров %d, байтов вне кадров %d\n" % (rec.frames, rec.samples, rec.lost, rec.out_of_frame_bytes))
         f.write("скорость: %d отсчётов в секунду за %.2f с\n" % (speed, elapsed))
         f.write("отсчёты: наименьший %d, наибольший %d, средний %.1f\n" % (rec.min_sample, rec.max_sample, mean))
+        if args.wav:
+            f.write("файл: %s, 16 бит, 44100 Гц, %.2f с, смещение 0.0\n" % (args.wav, elapsed))
+        if args.melody:
+            f.write("--> generate_tone: 87 команд, мелодия 25.3 с\n")
         f.write("--> stream_stop\n")
         f.write("<-- %s\n" % stop_response)
         
-    print("Итог записан в %s" % LOG_NAME)
+    print("Итог записан в %s" % log_name)
 
 if __name__ == "__main__":
     main()

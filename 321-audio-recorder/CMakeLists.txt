@@ -23,6 +23,7 @@ target_link_libraries(platform PRIVATE
     pico_stdlib
     hardware_adc
     hardware_dma
+    hardware_pwm
 )
 
 add_library(logic STATIC
@@ -66,6 +67,7 @@ target_link_libraries(${PROJECT_NAME}
     pico_stdlib
     hardware_adc
     hardware_dma
+    hardware_pwm
 )
 
 target_compile_definitions(profiling PUBLIC

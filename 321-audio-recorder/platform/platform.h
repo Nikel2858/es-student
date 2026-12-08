@@ -13,6 +13,8 @@ void platform_charge_set(bool on);
 bool platform_blink_start(uint32_t period_ms);
 uint32_t platform_blink_stop(void);
 
+bool platform_tone_set(uint32_t freq_hz);
+
 #define PLATFORM_CAPTURE_MAX 2000
 #define PLATFORM_SAMPLE_RATE_HZ 44100
 #define PLATFORM_BLOCK_MAX 8192
