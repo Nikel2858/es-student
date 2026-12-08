@@ -16,8 +16,9 @@ add_subdirectory(../libs ${CMAKE_BINARY_DIR}/libs)
 add_library(platform STATIC
     platform/platform.c
 )
+# ВАЖНО: добавляем корневую папку проекта, чтобы найти platform/platform.h
 target_include_directories(platform PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/platform
+    ${CMAKE_CURRENT_SOURCE_DIR}
 )
 target_link_libraries(platform PUBLIC
     pico_stdlib

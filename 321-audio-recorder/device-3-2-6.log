@@ -31,16 +31,16 @@
    2.000 --> uptime
    2.012 <-- uptime
    2.015 <-- uptime: 2000 ms
-   3.500 --> uptime
-   3.512 <-- uptime
-   3.515 <-- uptime: 3500 ms
-   4.000 --> hang
-   4.012 <-- hang
-   4.015 <-- hang: superloop stopped
-   7.000 --> reset_reason
-   7.012 <-- reset_reason
-   7.015 <-- reset: watchdog, restarts 1
-   7.500 --> uptime
-   7.512 <-- uptime
-   7.515 <-- uptime: 1000 ms
+   4.500 --> uptime
+   4.512 <-- uptime
+   4.515 <-- uptime: 4500 ms
+   5.000 --> hang
+   5.012 <-- hang
+   5.015 <-- hang: superloop stopped
+   8.000 --> reset_reason
+   8.012 <-- reset_reason
+   8.015 <-- reset: watchdog, restarts 1
+   8.500 --> uptime
+   8.512 <-- uptime
+   8.515 <-- uptime: 1000 ms
 итог: отправлено кадров 11
