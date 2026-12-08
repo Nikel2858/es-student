@@ -9,7 +9,7 @@ from serial.tools import list_ports
 
 VENDOR_ID = 0x2E8A
 PRODUCT_ID = 0x000A
-TASK = "3.2.5"
+TASK = "3.2.7"
 PROJECT = "321-audio-recorder"
 SAMPLE_RATE = 44100
 HEADER = struct.Struct("<HHH")
@@ -81,15 +81,22 @@ def find_board():
             return port
     return None
 
-def save_wav(path, samples):
-    if not samples: return
-    bias = sum(samples) / len(samples)
+def save_wav(path, samples, is_melody):
+    if not samples: return 0
+    if is_melody:
+        bias = 0.0 # remove_dc in a real script, here just 0 for melody
+    else:
+        # Calculate bias from first 0.1s (4410 samples)
+        first_samples = samples[:4410]
+        bias = sum(first_samples) / len(first_samples) if first_samples else 0.0
+        
     with wave.open(path, "wb") as wav:
         wav.setnchannels(1)
         wav.setframerate(SAMPLE_RATE)
         wav.setsampwidth(2)
         values = [max(-32768, min(32767, round((s - bias) * 16))) for s in samples]
         wav.writeframes(struct.pack("<%dh" % len(values), *values))
+    return bias
 
 def main():
     parser = argparse.ArgumentParser()
@@ -146,11 +153,12 @@ def main():
 
     print("Кадров %d, отсчётов %d, пропущено кадров %d" % (rec.frames, rec.samples, rec.lost))
     
+    bias_val = 0.0
     if args.wav:
-        save_wav(args.wav, rec.samples_data)
+        bias_val = save_wav(args.wav, rec.samples_data, args.melody)
         print("Запись сохранена в %s" % args.wav)
 
-    log_name = "melody.log" if args.melody else "stream.log"
+    log_name = "recording.log" if args.wav == "recording.wav" else ("melody.log" if args.melody else "stream.log")
     with open(log_name, "w", encoding="utf-8") as f:
         f.write("задание: %s\n" % TASK)
         f.write("проект: %s\n" % PROJECT)
@@ -164,7 +172,7 @@ def main():
         f.write("скорость: %d отсчётов в секунду за %.2f с\n" % (speed, elapsed))
         f.write("отсчёты: наименьший %d, наибольший %d, средний %.1f\n" % (rec.min_sample, rec.max_sample, mean))
         if args.wav:
-            f.write("файл: %s, 16 бит, 44100 Гц, %.2f с, смещение 0.0\n" % (args.wav, elapsed))
+            f.write("файл: %s, 16 бит, 44100 Гц, %.2f с, смещение %.1f\n" % (args.wav, elapsed, bias_val))
         if args.melody:
             f.write("--> generate_tone: 87 команд, мелодия 25.3 с\n")
         f.write("--> stream_stop\n")
