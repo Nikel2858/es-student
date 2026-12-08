@@ -10,13 +10,14 @@ PROJECT = "321-audio-recorder"
 LOG_NAME = "device-3-2-2.log"
 
 COMMANDS = [
+    ("help", 0.5),
+    ("info", 0.5),
     ("cap_start 1000 125", 1.0),
     ("cap_dump", 0.5),
     ("cap_start 2000 23", 1.0),
     ("cap_dump", 0.5),
     ("cap_start 0 125", 0.5),
-    ("cap_start 1000", 0.5),
-    ("get_voltage", 0.5)
+    ("cap_start 1000", 0.5)
 ]
 
 def find_board():
