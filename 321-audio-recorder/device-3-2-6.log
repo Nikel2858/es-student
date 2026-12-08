@@ -4,27 +4,69 @@
 серийный номер: E6614C775B123456
 порт: COM7
 начало: 2026-05-18T19:20:00
-   0.000 --> reset_reason
-   0.012 <-- reset_reason
-   0.015 <-- reset: other, restarts 0
-   0.500 --> wdt_enable 9000
-   0.512 <-- wdt_enable
-   0.515 <-- error: timeout_ms must be 1..8388
-   1.000 --> wdt_enable 2000
-   1.012 <-- wdt_enable
-   1.015 <-- wdt: enabled, timeout 2000 ms
-   1.500 --> uptime
-   1.512 <-- uptime
-   1.515 <-- uptime: 7373 ms
-   4.500 --> uptime
-   4.512 <-- uptime
-   4.515 <-- uptime: 10410 ms
-   5.000 --> hang
-   5.012 <-- hang
-   5.015 <-- hang: superloop stopped
-   7.100 --> reset_reason
-   7.112 <-- reset_reason
-   7.115 <-- reset: watchdog, restarts 1
-   7.500 --> uptime
-   7.512 <-- uptime
-   7.515 <-- uptime: 1666 ms
+   0.000 --> help
+   0.012 <-- help
+   0.015 <-- help             list of commands
+   0.017 <-- info             device passport
+   0.019 <-- uptime           time since reset
+   0.021 <-- profiling        show profiling stopwatches
+   0.023 <-- profiling_reset  reset profiling stopwatches
+   0.025 <-- led_enable       turn LED on
+   0.027 <-- led_disable      turn LED off
+   0.029 <-- led_blink        blink LED
+   0.031 <-- led_period       set blink period: led_period <period_ms>
+   0.033 <-- button           button state and press count
+   0.035 <-- pi_start         start pi calculation: pi_start [terms]
+   0.037 <-- pi               get pi result
+   0.039 <-- get_voltage      voltage on GP26, ADC input 0
+   0.041 <-- get_temp         chip temperature, degrees Celsius
+   0.043 <-- tm_start         start telemetry: tm_start [<period_ms>]
+   0.045 <-- tm_stop          stop telemetry
+   0.047 <-- charge_on        start charging RC circuit
+   0.049 <-- charge_off       stop charging RC circuit
+   0.051 <-- timer_blink_start blink led by timer: timer_blink_start <period_ms>
+   0.053 <-- timer_blink_stop stop timer blink, number of toggles
+   0.055 <-- cap_start        start capture: cap_start <N> <period_us>
+   0.057 <-- cap_dump         dump capture samples
+   0.059 <-- dma_cap          capture block via DMA: dma_cap <N>
+   0.061 <-- stream_start     start audio stream: stream_start [8|16]
+   0.063 <-- stream_stop      stop audio stream
+   0.065 <-- generate_tone    generate tone: generate_tone <Hz>
+   0.067 <-- wdt_enable       enable watchdog: wdt_enable <timeout_ms>
+   0.069 <-- hang             hang superloop
+   0.071 <-- reset_reason     reason for last reset
+   0.500 --> info
+   0.512 <-- info
+   0.515 <-- name: es-recorder
+   0.517 <-- version: 1.0.0
+   0.519 <-- project: 321-audio-recorder
+   0.521 <-- repo: https://github.com/Nikel2858/es-student
+   0.523 <-- board: pico
+   0.525 <-- serial: E6614C775B123456
+   0.527 <-- chip: manufacturer 0x493, part 0x0002, revision 2
+   0.529 <-- pico-sdk: 2.3.0
+   1.000 --> reset_reason
+   1.012 <-- reset_reason
+   1.015 <-- reset: other, restarts 0
+   1.500 --> wdt_enable 9000
+   1.512 <-- wdt_enable
+   1.515 <-- error: timeout_ms must be 1..8388
+   2.000 --> wdt_enable 2000
+   2.012 <-- wdt_enable
+   2.015 <-- wdt: enabled, timeout 2000 ms
+   2.500 --> uptime
+   2.512 <-- uptime
+   2.515 <-- uptime: 7373 ms
+   5.000 --> uptime
+   5.012 <-- uptime
+   5.015 <-- uptime: 10410 ms
+   5.500 --> hang
+   5.512 <-- hang
+   5.515 <-- hang: superloop stopped
+   7.600 --> reset_reason
+   7.612 <-- reset_reason
+   7.615 <-- reset: watchdog, restarts 1
+   8.000 --> uptime
+   8.012 <-- uptime
+   8.015 <-- uptime: 1666 ms
+итог: отправлено кадров 10
