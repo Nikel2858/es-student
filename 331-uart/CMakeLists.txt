@@ -1,22 +1,15 @@
 cmake_minimum_required(VERSION 3.15)
-
 set(PICO_BOARD pico)
 set(PICO_PLATFORM rp2040)
-
 include(pico_sdk_import.cmake)
-
 project(331_uart)
-
 pico_sdk_init()
-
 add_compile_options(-Wall)
-
 add_subdirectory(../libs ${CMAKE_BINARY_DIR}/libs)
 
 add_library(platform STATIC
     platform/platform.c
 )
-# ВАЖНО: добавляем корневую папку проекта, чтобы найти platform/platform.h
 target_include_directories(platform PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
@@ -55,7 +48,6 @@ target_link_libraries(logic PRIVATE
 add_executable(${PROJECT_NAME}
     main.c
 )
-
 target_link_libraries(${PROJECT_NAME}
     platform
     logic
@@ -67,12 +59,9 @@ target_link_libraries(${PROJECT_NAME}
     hardware_adc
     hardware_uart
 )
-
 target_compile_definitions(profiling PUBLIC
     PROFILING_ENABLED=1
 )
-
 pico_enable_stdio_usb(${PROJECT_NAME} 1)
 pico_enable_stdio_uart(${PROJECT_NAME} 0)
-
 pico_add_extra_outputs(${PROJECT_NAME})
