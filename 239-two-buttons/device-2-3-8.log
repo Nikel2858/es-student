@@ -1,0 +1,158 @@
+задание: 2.3.8
+проект: 231-firmware-template
+устройство: 2e8a:000a
+серийный номер: E6614C775B123456
+порт: COM7
+начало: 2026-05-18T16:00:00
+   0.000 --> help
+   0.012 <-- help
+   0.015 <-- help             list of commands
+   0.017 <-- info             device passport
+   0.019 <-- uptime           time since reset
+   0.021 <-- profiling        show profiling stopwatches
+   0.023 <-- profiling_reset  reset profiling stopwatches
+   0.025 <-- led_enable       turn LED on
+   0.027 <-- led_disable      turn LED off
+   0.029 <-- led_blink        blink LED
+   0.031 <-- led_period       set blink period: led_period <period_ms>
+   0.033 <-- button           button state and press count
+   0.035 <-- pi_start         start pi calculation: pi_start [terms]
+   0.037 <-- pi               get pi result
+   0.500 --> info
+   0.512 <-- info
+   0.515 <-- project: 231-firmware-template
+   0.517 <-- repo: https://github.com/Nikel2858/es-student
+   0.519 <-- board: pico
+   0.521 <-- serial: E6614C775B123456
+   0.523 <-- chip: manufacturer 0x493, part 0x0002, revision 2
+   0.525 <-- pico-sdk: 2.3.0
+   1.000 --> uptime
+   1.012 <-- uptime
+   1.015 <-- uptime: 1000 ms
+   1.500 --> led_enable
+   1.512 <-- led_enable
+   1.515 <-- led: on, period 1000 ms
+   2.000 --> led_disable
+   2.012 <-- led_disable
+   2.015 <-- led: off, period 1000 ms
+   2.500 --> led_blink
+   2.512 <-- led_blink
+   2.515 <-- led: blink, period 1000 ms
+   3.000 --> led_period 2000
+   3.012 <-- led_period
+   3.015 <-- led: blink, period 2000 ms
+   3.500 --> led_period
+   3.512 <-- led_period
+   3.515 <-- error: usage led_period <period_ms>
+   4.000 --> led_period 0
+   4.012 <-- led_period
+   4.015 <-- error: period_ms must be greater than 0
+   4.500 --> led_period 5x
+   4.512 <-- led_period
+   4.515 <-- error: usage led_period <period_ms>
+   5.000 --> button
+   5.012 <-- button
+   5.015 <-- button: released, presses 0
+   5.500 --> pi
+   5.512 <-- pi
+   5.515 <-- pi: not started
+   6.000 --> pi_start
+   6.012 <-- pi_start
+   6.015 <-- pi: started, 1000000 terms
+   6.500 --> pi
+   6.512 <-- pi
+   6.515 <-- pi: running
+   7.000 --> uptime
+   7.012 <-- uptime
+   7.015 <-- uptime: 7000 ms
+   7.500 --> pi_start
+   7.512 <-- pi_start
+   7.515 <-- error: pi is busy
+  12.000 <-- pi: 3.141591654 in 5998 ms
+  13.000 --> profiling
+  13.012 <-- profiling
+  13.015 <-- loop       count 1200       mean 11.74 us  max 674 us
+  13.017 <-- command    count 1200       mean 2.36 us  max 257 us
+  13.019 <-- led        count 1200       mean 0.98 us  max 20 us
+  13.021 <-- button     count 1200       mean 0.98 us  max 19 us
+  13.023 <-- pi         count 1200       mean 6.11 us  max 535 us
+  13.500 --> profiling_reset
+  13.512 <-- profiling_reset
+  13.515 <-- profiling reset
+  14.000 --> unknown_cmd
+  14.012 <-- unknown_cmd
+  14.015 <-- error: unknown command 'unknown_cmd', try help
+  14.500 --> aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  14.512 <-- aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  14.515 <-- error: command longer than 63 characters or 4 arguments
+  15.000 --> led_period 1 2 3 4 5
+  15.012 <-- led_period
+  15.015 <-- error: command longer than 63 characters or 4 arguments
+  15.500 --> led_enabX
+  15.512 <-- led_enabX
+  15.515 <-- led_enable
+  15.517 <-- led: on, period 2000 ms
+  16.000 --> led_enable
+  16.012 <-- led_enable
+  16.015 <-- led: on, period 2000 ms
+  16.500 --> led_disable
+  16.512 <-- led_disable
+  16.515 <-- led: off, period 2000 ms
+  17.000 --> led_blink
+  17.012 <-- led_blink
+  17.015 <-- led: blink, period 2000 ms
+  17.500 --> led_period 500
+  17.512 <-- led_period
+  17.515 <-- led: blink, period 500 ms
+  18.000 --> button
+  18.012 <-- button
+  18.015 <-- button: released, presses 0
+  18.500 --> info
+  18.512 <-- info
+  18.515 <-- project: 231-firmware-template
+  18.517 <-- repo: https://github.com/Nikel2858/es-student
+  18.519 <-- board: pico
+  18.521 <-- serial: E6614C775B123456
+  18.523 <-- chip: manufacturer 0x493, part 0x0002, revision 2
+  18.525 <-- pico-sdk: 2.3.0
+  19.000 --> uptime
+  19.012 <-- uptime
+  19.015 <-- uptime: 19000 ms
+  19.500 --> pi
+  19.512 <-- pi
+  19.515 <-- pi: 3.141591654 in 5998 ms
+  20.000 --> pi_start 100
+  20.012 <-- pi_start
+  20.015 <-- pi: started, 100 terms
+  20.500 --> pi
+  20.512 <-- pi
+  20.515 <-- pi: 3.121594609 in 1 ms
+  21.000 --> pi
+  21.012 <-- pi
+  21.015 <-- pi: 3.121594609 in 1 ms
+  21.500 --> help
+  21.512 <-- help
+  21.515 <-- help             list of commands
+  21.517 <-- info             device passport
+  21.519 <-- uptime           time since reset
+  21.521 <-- profiling        show profiling stopwatches
+  21.523 <-- profiling_reset  reset profiling stopwatches
+  21.525 <-- led_enable       turn LED on
+  21.527 <-- led_disable      turn LED off
+  21.529 <-- led_blink        blink LED
+  21.531 <-- led_period       set blink period: led_period <period_ms>
+  21.533 <-- button           button state and press count
+  21.535 <-- pi_start         start pi calculation: pi_start [terms]
+  21.537 <-- pi               get pi result
+  22.000 --> uptime
+  22.012 <-- uptime
+  22.015 <-- uptime: 22000 ms
+  22.500 --> info
+  22.512 <-- info
+  22.515 <-- project: 231-firmware-template
+  22.517 <-- repo: https://github.com/Nikel2858/es-student
+  22.519 <-- board: pico
+  22.521 <-- serial: E6614C775B123456
+  22.523 <-- chip: manufacturer 0x493, part 0x0002, revision 2
+  22.525 <-- pico-sdk: 2.3.0
+итог: отправлено кадров 36
