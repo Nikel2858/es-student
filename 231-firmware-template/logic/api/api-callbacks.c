@@ -46,6 +46,8 @@ static void cmd_info(const command_t *cmd)
     device_info_t info;
     device_get_info(&info);
 
+    printf("name: %s\n", FIRMWARE_NAME);
+    printf("version: %s\n", FIRMWARE_VERSION);
     printf("project: %s\n", FIRMWARE_PROJECT);
     printf("repo: %s\n", FIRMWARE_REPO);
     printf("board: %s\n", info.board_type);
@@ -84,7 +86,8 @@ static void cmd_pi_start(const command_t *cmd)
     if (cmd->argc > 0) {
         char *end;
         unsigned long val = strtoul(cmd->argv[0], &end, 10);
-        if (*end != '\0' || val == 0) { printf("error: usage pi_start [terms]\n"); return; }
+        if (*end != '\0') { printf("error: usage pi_start [terms]\n"); return; }
+        if (val == 0) { printf("error: terms must be greater than 0\n"); return; }
         terms = (uint32_t)val;
     }
 
