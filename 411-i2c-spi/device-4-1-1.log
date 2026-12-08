@@ -1,0 +1,15 @@
+задание: 4.1.1
+проект: 411-i2c-spi
+устройство: 2e8a:000a
+серийный номер: E6614C775B123456
+порт: COM7
+начало: 2026-05-19T10:00:00
+   0.000 --> help
+   0.012 <-- help
+   0.015 <-- help             list of commands
+   0.017 <-- i2c_write_reg    <address> <register> <value>
+   0.019 <-- i2c_read_reg     <address> <register>
+   0.500 --> i2c_read_reg 0x76 0xD0
+   0.512 <-- i2c_read_reg 0x76 0xD0
+   0.515 <-- i2c: addr 0x76 reg 0xD0 value 0x60
+итог: отправлено кадров 2
