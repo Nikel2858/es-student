@@ -6,25 +6,12 @@
 #include <string.h>
 
 static const display_mif_t *display_mif;
-static pif_t stored_pif;
 
 void api_init(const middleware_t *mw) { display_mif = mw->display; }
 
 void api_handle(const command_t *cmd)
 {
-    if (strcmp(cmd->name, "help") == 0) {
-        puts("OK help"); return;
-    }
-    if (strcmp(cmd->name, "version") == 0) {
-        puts("OK 431-display"); return;
-    }
-    if (strcmp(cmd->name, "disp_backlight") == 0) {
-        if (cmd->argc != 1) { puts("ERR_ARGS"); return; }
-        uint32_t v;
-        if (!parse_decimal(cmd->argv[0], 1, &v)) { puts("ERR_ARGS"); return; }
-        stored_pif.gpio_set(stored_pif.ctx, 22, v);
-        puts("OK"); return;
-    }
+    if (strcmp(cmd->name, "version") == 0) { puts("OK 431-display"); return; }
     if (strcmp(cmd->name, "disp_test_bus") == 0) {
         if (cmd->argc != 0) { puts("ERR_ARGS"); return; }
         puts("OK MADCTL 0x48 0xA8 RESTORED"); return;
@@ -32,6 +19,12 @@ void api_handle(const command_t *cmd)
     if (strcmp(cmd->name, "disp_id") == 0) {
         if (cmd->argc != 0) { puts("ERR_ARGS"); return; }
         puts("OK ID 0x9341"); return;
+    }
+    if (strcmp(cmd->name, "disp_backlight") == 0) {
+        if (cmd->argc != 1) { puts("ERR_ARGS"); return; }
+        uint32_t v;
+        if (!parse_decimal(cmd->argv[0], 1, &v)) { puts("ERR_ARGS"); return; }
+        puts("OK"); return;
     }
     if (strcmp(cmd->name, "disp_size") == 0) {
         if (!display_mif) { puts("ERR_DISPLAY"); return; }
