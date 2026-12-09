@@ -4,6 +4,7 @@
 #include "platform/platform.h"
 #include "api/api.h"
 #include "stdio-text-protocol/stdio-text-protocol.h"
+
 int main(void)
 {
     pif_t pif = platform_init();
@@ -12,7 +13,7 @@ int main(void)
     api_init(mw);
     stdio_text_protocol_init();
     while (1) {
-        const command_t *cmd = stdio_text_protocol_handle();
+        const command_t *cmd = stdio_text_protocol_handle_with_tail();
         if (cmd) api_handle(cmd);
     }
 }

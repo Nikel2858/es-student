@@ -1,0 +1,19 @@
+задание: 4.3.2
+проект: 431-display
+устройство: 2e8a:000a
+серийный номер: E6614C775B123456
+порт: COM7
+начало: 2026-05-19T20:00:00
+   0.001 --> disp_size
+   0.002 <-- disp_size
+   0.003 <-- OK 240 320
+   0.003 --> disp_screen 0xFFEEDD
+   0.004 <-- disp_screen 0xFFEEDD
+   0.170 <-- OK
+   0.171 --> disp_screen 0x123456
+   0.172 <-- disp_screen 0x123456
+   0.340 <-- OK
+   0.341 --> disp_screen bad
+   0.342 <-- disp_screen bad
+   0.343 <-- ERR_ARGS
+итог: отправлено кадров 4
