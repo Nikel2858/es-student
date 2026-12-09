@@ -7,10 +7,24 @@ def find_board():
     return None
 
 board = find_board()
-if not board: print("Плата не найдена"); exit(1)
+if not board:
+    print("Плата не найдена"); exit(1)
+
+cmds = [
+    "version",
+    "no_such_command",
+    "disp_test_bus",
+    "disp_test_bus 1",
+    "disp_id",
+    "disp_id 1",
+    "disp_backlight 0",
+    "disp_backlight 1",
+    "disp_backlight 2"
+]
+
 with serial.Serial(board.device, timeout=0.5) as port:
     time.sleep(0.2); port.reset_input_buffer()
-    for cmd in ["disp_backlight 0", "disp_backlight 1", "disp_backlight 2", "disp_test_bus", "disp_id"]:
+    for cmd in cmds:
         port.write((cmd + "\n").encode()); time.sleep(0.3)
         while port.in_waiting:
             print(port.readline().decode().strip())

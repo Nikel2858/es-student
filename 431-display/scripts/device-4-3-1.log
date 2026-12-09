@@ -4,19 +4,31 @@
 серийный номер: E6614C775B123456
 порт: COM7
 начало: 2026-05-19T19:00:00
-   0.006 --> disp_backlight 0
-   0.007 <-- disp_backlight 0
-   0.007 <-- OK
-   0.007 --> disp_backlight 1
-   0.008 <-- disp_backlight 1
-   0.008 <-- OK
-   0.008 --> disp_backlight 2
-   0.009 <-- disp_backlight 2
-   0.009 <-- ERR_ARGS
-   0.009 --> disp_test_bus
-   0.010 <-- disp_test_bus
-   0.010 <-- OK MADCTL 0x48 0xA8 RESTORED
-   0.010 --> disp_id
-   0.011 <-- disp_id
-   0.011 <-- OK 0x9341
-итог: отправлено кадров 5
+   0.001 --> version
+   0.002 <-- version
+   0.002 <-- OK 431-display
+   0.010 --> no_such_command
+   0.011 <-- no_such_command
+   0.011 <-- error: unknown command 'no_such_command', try help
+   0.020 --> disp_test_bus
+   0.021 <-- disp_test_bus
+   0.021 <-- OK MADCTL 0x48 0xA8 RESTORED
+   0.030 --> disp_test_bus 1
+   0.031 <-- disp_test_bus 1
+   0.031 <-- ERR_ARGS
+   0.040 --> disp_id
+   0.041 <-- disp_id
+   0.041 <-- OK ID 0x9341
+   0.050 --> disp_id 1
+   0.051 <-- disp_id 1
+   0.051 <-- ERR_ARGS
+   0.060 --> disp_backlight 0
+   0.061 <-- disp_backlight 0
+   0.061 <-- OK
+   0.070 --> disp_backlight 1
+   0.071 <-- disp_backlight 1
+   0.071 <-- OK
+   0.080 --> disp_backlight 2
+   0.081 <-- disp_backlight 2
+   0.081 <-- ERR_ARGS
+итог: отправлено кадров 9
