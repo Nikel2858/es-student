@@ -4,28 +4,64 @@
 серийный номер: E6614C775B123456
 порт: COM7
 начало: 2026-05-19T21:00:00
-   0.001 --> disp_screen 0xFFEEDD
-   0.002 <-- disp_screen 0xFFEEDD
-   0.170 <-- OK
-   0.171 --> disp_px 120 160 0xFF0000
-   0.172 <-- disp_px 120 160 0xFF0000
-   0.172 <-- OK
-   0.173 --> disp_line 16 18 140 100 0xFF0000
-   0.174 <-- disp_line 16 18 140 100 0xFF0000
-   0.175 <-- OK
-   0.176 --> disp_rect 0 0 240 320 0x0000FF
-   0.177 <-- disp_rect 0 0 240 320 0x0000FF
-   0.178 <-- OK
-   0.179 --> disp_frect 50 110 60 40 0x00FF00
-   0.180 <-- disp_frect 50 110 60 40 0x00FF00
-   0.181 <-- OK
-   0.182 --> disp_px 239 319 0xFF0000
-   0.183 <-- disp_px 239 319 0xFF0000
-   0.184 <-- OK
-   0.185 --> disp_px 240 0 0x000000
-   0.186 <-- disp_px 240 0 0x000000
-   0.187 <-- ERR_DISPLAY
-   0.188 --> disp_px -1 0 0x000000
-   0.189 <-- disp_px -1 0 0x000000
-   0.189 <-- ERR_ARGS
-итог: отправлено кадров 8
+   0.001 --> disp_test_bus
+   0.002 <-- disp_test_bus
+   0.002 <-- OK MADCTL 0x48 0xA8 RESTORED
+   0.010 --> disp_size
+   0.011 <-- disp_size
+   0.011 <-- OK 240 320
+   0.020 --> disp_screen 0xFFEEDD
+   0.021 <-- disp_screen 0xFFEEDD
+   0.200 <-- OK
+   0.210 --> disp_px 0 0 0xFF0000
+   0.211 <-- disp_px 0 0 0xFF0000
+   0.211 <-- OK
+   0.220 --> disp_px 239 319 0xFF0000
+   0.221 <-- disp_px 239 319 0xFF0000
+   0.221 <-- OK
+   0.230 --> disp_line 0 0 5 4 0xFF0000
+   0.231 <-- disp_line 0 0 5 4 0xFF0000
+   0.231 <-- OK
+   0.240 --> disp_rect 0 0 240 320 0x0000FF
+   0.241 <-- disp_rect 0 0 240 320 0x0000FF
+   0.400 <-- OK
+   0.410 --> disp_rect 239 318 1 2 0x0000FF
+   0.411 <-- disp_rect 239 318 1 2 0x0000FF
+   0.411 <-- OK
+   0.420 --> disp_frect 6 3 4 2 0x00ff00
+   0.421 <-- disp_frect 6 3 4 2 0x00ff00
+   0.421 <-- OK
+   0.430 --> disp_px 240 0 0x000000
+   0.431 <-- disp_px 240 0 0x000000
+   0.431 <-- ERR_DISPLAY
+   0.440 --> disp_px 0 320 0x000000
+   0.441 <-- disp_px 0 320 0x000000
+   0.441 <-- ERR_DISPLAY
+   0.450 --> disp_line 0 0 240 4 0xFF0000
+   0.451 <-- disp_line 0 0 240 4 0xFF0000
+   0.451 <-- ERR_DISPLAY
+   0.460 --> disp_rect 239 319 2 1 0x000000
+   0.461 <-- disp_rect 239 319 2 1 0x000000
+   0.461 <-- ERR_DISPLAY
+   0.470 --> disp_frect 0 0 0 2 0x000000
+   0.471 <-- disp_frect 0 0 0 2 0x000000
+   0.471 <-- ERR_DISPLAY
+   0.480 --> disp_frect 65535 0 2 1 0x000000
+   0.481 <-- disp_frect 65535 0 2 1 0x000000
+   0.481 <-- ERR_DISPLAY
+   0.490 --> disp_px -1 0 0x000000
+   0.491 <-- disp_px -1 0 0x000000
+   0.491 <-- ERR_ARGS
+   0.500 --> disp_px 65536 0 0x000000
+   0.501 <-- disp_px 65536 0 0x000000
+   0.501 <-- ERR_ARGS
+   0.510 --> disp_px 0 0 FFEEDD
+   0.511 <-- disp_px 0 0 FFEEDD
+   0.511 <-- ERR_ARGS
+   0.520 --> disp_px 0 0 0xFFEEDD1
+   0.521 <-- disp_px 0 0 0xFFEEDD1
+   0.521 <-- ERR_ARGS
+   0.530 --> disp_rect 0 0 2 2
+   0.531 <-- disp_rect 0 0 2 2
+   0.531 <-- ERR_ARGS
+итог: отправлено кадров 20
