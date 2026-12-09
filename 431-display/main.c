@@ -10,6 +10,7 @@ int main(void)
     pif_t pif = platform_init();
     const middleware_t *mw = middleware_init(pif);
     ui_bands(mw->display);
+    ui_es(mw->display);
     api_init(mw);
     stdio_text_protocol_init();
     while (1) {

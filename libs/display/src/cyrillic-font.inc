@@ -1,0 +1,1 @@
+/* cyrillic-font.inc placeholder */

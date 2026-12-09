@@ -2,6 +2,7 @@
 #include "pico/stdlib.h"
 #include <stdio.h>
 #include <stddef.h>
+#include <string.h>
 
 static char line[STDIO_TEXT_PROTOCOL_LINE_SIZE];
 static uint32_t line_length = 0;
@@ -23,11 +24,23 @@ static const command_t *process_line(void)
     while (*p) {
         while (*p == ' ') p++;
         if (!*p) break;
-        if (command.name == NULL) command.name = p;
-        else if (command.argc < STDIO_TEXT_PROTOCOL_MAX_ARGS) command.argv[command.argc++] = p;
-        else { command.tail = p; break; }
-        while (*p && *p != ' ') p++;
-        if (*p == ' ') { *p = '\0'; p++; }
+        char *arg_start;
+        if (*p == '"') {
+            p++;
+            arg_start = p;
+            while (*p && *p != '"') {
+                if (*p == '\\' && (*(p+1) == '"' || *(p+1) == '\\')) { p++; }
+                *arg_start++ = *p++;
+            }
+            if (*p == '"') p++;
+        } else {
+            arg_start = p;
+            while (*p && *p != ' ') p++;
+            if (*p == ' ') *p++ = '\0';
+        }
+        if (command.name == NULL) command.name = arg_start;
+        else if (command.argc < STDIO_TEXT_PROTOCOL_MAX_ARGS) command.argv[command.argc++] = arg_start;
+        else command.truncated = true;
     }
     if (command.name == NULL) { line_length = 0; line_truncated = false; return NULL; }
     line_length = 0; line_truncated = false;

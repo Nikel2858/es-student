@@ -6,7 +6,7 @@
 void api_handle(const command_t *cmd)
 {
     if (cmd->truncated) {
-        printf("error: command longer than 63 characters or 4 arguments\n");
+        printf("error: command longer than 127 characters or 8 arguments\n");
         return;
     }
     if (strcmp(cmd->name, "help") == 0) {

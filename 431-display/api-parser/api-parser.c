@@ -40,10 +40,19 @@ bool api_parse_pixel(const command_t *cmd, int32_t *x, int32_t *y, uint32_t *col
 }
 bool api_parse_shape(const command_t *cmd, int32_t *x, int32_t *y, int32_t *w, int32_t *h, uint32_t *color)
 {
-    if (cmd->argc != 4 || !cmd->tail) return false;
+    if (cmd->argc != 5) return false;
     return api_parse_coordinate(cmd->argv[0], x)
         && api_parse_coordinate(cmd->argv[1], y)
         && api_parse_coordinate(cmd->argv[2], w)
         && api_parse_coordinate(cmd->argv[3], h)
-        && api_parse_color(cmd->tail, color);
+        && api_parse_color(cmd->argv[4], color);
+}
+bool api_parse_text(const command_t *cmd, int32_t *x, int32_t *y, uint32_t *color, uint32_t *bg, const char **text)
+{
+    if (cmd->argc != 5) return false;
+    return api_parse_coordinate(cmd->argv[0], x)
+        && api_parse_coordinate(cmd->argv[1], y)
+        && api_parse_color(cmd->argv[2], color)
+        && api_parse_color(cmd->argv[3], bg)
+        && (*text = cmd->argv[4]) != NULL;
 }

@@ -1,0 +1,23 @@
+задание: 4.3.4
+проект: 431-display
+устройство: 2e8a:000a
+серийный номер: E6614C775B123456
+порт: COM7
+начало: 2026-05-19T22:00:00
+   0.001 --> disp_text 20 60 0xFFEEDD 0x000000 "T = 23.5 C"
+   0.010 <-- OK
+   0.011 --> disp_text 20 78 0xFFFFFF 0x245980 "A  B"
+   0.020 <-- OK
+   0.021 --> disp_text 233 307 0xFFFFFF 0x000000 2
+   0.030 <-- OK
+   0.031 --> disp_text 234 307 0xFFFFFF 0x000000 2
+   0.040 <-- ERR_DISPLAY
+   0.041 --> disp_text 233 294 0xFFFFFF 0x000000 AB
+   0.050 <-- OK
+   0.051 --> disp_text 233 307 0xFFFFFF 0x000000 CD
+   0.060 <-- ERR_DISPLAY
+   0.061 --> disp_text 10 10 0xFFFFFF 0x000000 "unclosed
+   0.070 <-- ERR_ARGS
+   0.071 --> disp_text 10 10 0xFFFFFF 0x000000
+   0.080 <-- ERR_ARGS
+итог: отправлено кадров 8

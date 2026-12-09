@@ -2,9 +2,11 @@
 #include "api/api-commands.h"
 #include "display/display.h"
 #include "display/display-geometry.h"
+#include "display/display-text.h"
 #include "api-parser/api-parser.h"
 #include <stdio.h>
 #include <string.h>
+
 static const middleware_t *g_mw;
 void api_init(const middleware_t *mw) { g_mw = mw; }
 static void cmd_version(const command_t *c) { (void)c; puts("OK 431-display"); }
@@ -30,8 +32,7 @@ static void cmd_disp_screen(const command_t *c)
     uint32_t color;
     if (!parse_hex_color(c->argv[0], &color)) { puts("ERR_ARGS"); return; }
     if (!g_mw || !g_mw->display) { puts("ERR_DISPLAY"); return; }
-    display_screen(g_mw->display, color);
-    puts("OK");
+    display_screen(g_mw->display, color); puts("OK");
 }
 static void cmd_disp_px(const command_t *c)
 {
@@ -44,12 +45,12 @@ static void cmd_disp_px(const command_t *c)
 static void cmd_disp_line(const command_t *c)
 {
     int32_t x0, y0, x1, y1; uint32_t color;
-    if (c->argc != 4 || !c->tail
-        || !api_parse_coordinate(c->argv[0], &x0)
+    if (c->argc != 5) { puts("ERR_ARGS"); return; }
+    if (!api_parse_coordinate(c->argv[0], &x0)
         || !api_parse_coordinate(c->argv[1], &y0)
         || !api_parse_coordinate(c->argv[2], &x1)
         || !api_parse_coordinate(c->argv[3], &y1)
-        || !api_parse_color(c->tail, &color)) { puts("ERR_ARGS"); return; }
+        || !api_parse_color(c->argv[4], &color)) { puts("ERR_ARGS"); return; }
     if (!g_mw || !g_mw->display) { puts("ERR_DISPLAY"); return; }
     if (!display_line(g_mw->display, x0, y0, x1, y1, color)) { puts("ERR_DISPLAY"); return; }
     puts("OK");
@@ -70,6 +71,14 @@ static void cmd_disp_frect(const command_t *c)
     if (!display_frect(g_mw->display, x, y, w, h, color)) { puts("ERR_DISPLAY"); return; }
     puts("OK");
 }
+static void cmd_disp_text(const command_t *c)
+{
+    int32_t x, y; uint32_t color, bg; const char *text;
+    if (!api_parse_text(c, &x, &y, &color, &bg, &text)) { puts("ERR_ARGS"); return; }
+    if (!g_mw || !g_mw->display) { puts("ERR_DISPLAY"); return; }
+    if (!disp_text(g_mw->display, x, y, color, bg, text)) { puts("ERR_DISPLAY"); return; }
+    puts("OK");
+}
 const api_command_t api_commands[] = {
     {"version", "show project version", cmd_version},
     {"disp_test_bus", "test display bus", cmd_disp_test_bus},
@@ -81,5 +90,6 @@ const api_command_t api_commands[] = {
     {"disp_line", "<x0> <y0> <x1> <y1> <0xRRGGBB>", cmd_disp_line},
     {"disp_rect", "<x> <y> <w> <h> <0xRRGGBB>", cmd_disp_rect},
     {"disp_frect", "<x> <y> <w> <h> <0xRRGGBB>", cmd_disp_frect},
+    {"disp_text", "<x> <y> <color> <bg> <text>", cmd_disp_text},
 };
 const uint32_t api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);
