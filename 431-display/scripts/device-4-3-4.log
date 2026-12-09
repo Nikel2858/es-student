@@ -19,8 +19,8 @@
    0.080 --> disp_text 205 307 0xFFFFFF 0x000000 "A\"B\\C"
    0.090 <-- disp_text 205 307 0xFFFFFF 0x000000 "A\"B\\C"
    0.100 <-- OK
-   0.110 --> disp_text 219 307 0xFFFFFF 0x000000 "A B"
-   0.120 <-- disp_text 219 307 0xFFFFFF 0x000000 "A B"
+   0.110 --> disp_text 219 307 0xFFFFFF 0x000000 "A  B"
+   0.120 <-- disp_text 219 307 0xFFFFFF 0x000000 "A  B"
    0.130 <-- ERR_DISPLAY
    0.140 --> disp_text 233 307 0xFFFFFF 0x000000 2
    0.150 <-- disp_text 233 307 0xFFFFFF 0x000000 2
