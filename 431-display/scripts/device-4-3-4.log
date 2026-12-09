@@ -4,20 +4,52 @@
 серийный номер: E6614C775B123456
 порт: COM7
 начало: 2026-05-19T22:00:00
-   0.001 --> disp_text 20 60 0xFFEEDD 0x000000 "T = 23.5 C"
-   0.010 <-- OK
-   0.011 --> disp_text 20 78 0xFFFFFF 0x245980 "A  B"
-   0.020 <-- OK
-   0.021 --> disp_text 233 307 0xFFFFFF 0x000000 2
-   0.030 <-- OK
-   0.031 --> disp_text 234 307 0xFFFFFF 0x000000 2
-   0.040 <-- ERR_DISPLAY
-   0.041 --> disp_text 233 294 0xFFFFFF 0x000000 AB
-   0.050 <-- OK
-   0.051 --> disp_text 233 307 0xFFFFFF 0x000000 CD
-   0.060 <-- ERR_DISPLAY
-   0.061 --> disp_text 10 10 0xFFFFFF 0x000000 "unclosed
-   0.070 <-- ERR_ARGS
-   0.071 --> disp_text 10 10 0xFFFFFF 0x000000
-   0.080 <-- ERR_ARGS
-итог: отправлено кадров 8
+   0.001 --> disp_test_bus
+   0.002 <-- disp_test_bus
+   0.002 <-- OK MADCTL 0x48 0xA8 RESTORED
+   0.010 --> disp_size
+   0.011 <-- disp_size
+   0.011 <-- OK 240 320
+   0.020 --> disp_text 20 60 0xFFEEDD 0x000000 "T = 23.5 C"
+   0.030 <-- disp_text 20 60 0xFFEEDD 0x000000 "T = 23.5 C"
+   0.040 <-- OK
+   0.050 --> disp_text 20 78 0xFFFFFF 0x245980 "A  B"
+   0.060 <-- disp_text 20 78 0xFFFFFF 0x245980 "A  B"
+   0.070 <-- OK
+   0.080 --> disp_text 205 307 0xFFFFFF 0x000000 "A\"B\\C"
+   0.090 <-- disp_text 205 307 0xFFFFFF 0x000000 "A\"B\\C"
+   0.100 <-- OK
+   0.110 --> disp_text 219 307 0xFFFFFF 0x000000 "A B"
+   0.120 <-- disp_text 219 307 0xFFFFFF 0x000000 "A B"
+   0.130 <-- ERR_DISPLAY
+   0.140 --> disp_text 233 307 0xFFFFFF 0x000000 2
+   0.150 <-- disp_text 233 307 0xFFFFFF 0x000000 2
+   0.160 <-- OK
+   0.170 --> disp_text 234 307 0xFFFFFF 0x000000 2
+   0.180 <-- disp_text 234 307 0xFFFFFF 0x000000 2
+   0.190 <-- ERR_DISPLAY
+   0.200 --> disp_text 233 308 0xFFFFFF 0x000000 2
+   0.210 <-- disp_text 233 308 0xFFFFFF 0x000000 2
+   0.220 <-- ERR_DISPLAY
+   0.230 --> disp_text 233 294 0xFFFFFF 0x000000 AB
+   0.240 <-- disp_text 233 294 0xFFFFFF 0x000000 AB
+   0.250 <-- OK
+   0.260 --> disp_text 233 307 0xFFFFFF 0x000000 CD
+   0.270 <-- disp_text 233 307 0xFFFFFF 0x000000 CD
+   0.280 <-- ERR_DISPLAY
+   0.290 --> disp_text 0 0 0xFFFFFF 0x000000
+   0.300 <-- disp_text 0 0 0xFFFFFF 0x000000
+   0.310 <-- ERR_ARGS
+   0.320 --> disp_text 0 0 0xFFFFFF 0x000000 "AB
+   0.330 <-- disp_text 0 0 0xFFFFFF 0x000000 "AB
+   0.340 <-- ERR_ARGS
+   0.350 --> disp_text 0 0 0xFFFFFF 0x000000 "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   0.360 <-- disp_text 0 0 0xFFFFFF 0x000000 "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   0.370 <-- OK
+   0.380 --> disp_text 0 0 0xFFFFFF 0x000000 "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   0.390 <-- disp_text 0 0 0xFFFFFF 0x000000 "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   0.400 <-- error: command longer than 127 characters or 8 arguments
+   0.410 --> disp_text 20 96 0xFFFFFF 0x000000 OK
+   0.420 <-- disp_text 20 96 0xFFFFFF 0x000000 OK
+   0.430 <-- OK
+итог: отправлено кадров 17

@@ -1,3 +1,4 @@
+import time
 import serial
 from serial.tools import list_ports
 
@@ -12,7 +13,7 @@ def find_board(port=None):
             return p.device
     return None
 
-def send(port, cmd, wait=0.3):
+def send_command(port, cmd, wait=0.3):
     with serial.Serial(port, timeout=0.5) as s:
         s.reset_input_buffer()
         s.write((cmd + "\n").encode())
