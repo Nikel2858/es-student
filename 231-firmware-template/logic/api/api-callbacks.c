@@ -1,4 +1,4 @@
-#include "api-commands.h"
+#include "api/api-commands.h"
 #include "led-task/led-task.h"
 #include "button-task/button-task.h"
 #include "pi-task/pi-task.h"
@@ -10,8 +10,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-static void print_led_state(void)
-{
+static void print_led_state(void) {
     const char *state_str = "off";
     if (led_task_get_state() == LED_STATE_ON) state_str = "on";
     else if (led_task_get_state() == LED_STATE_BLINK) state_str = "blink";
@@ -22,8 +21,7 @@ static void cmd_led_enable(const command_t *cmd) { (void)cmd; led_task_set_state
 static void cmd_led_disable(const command_t *cmd) { (void)cmd; led_task_set_state(LED_STATE_OFF); print_led_state(); }
 static void cmd_led_blink(const command_t *cmd) { (void)cmd; led_task_set_state(LED_STATE_BLINK); print_led_state(); }
 
-static void cmd_led_period(const command_t *cmd)
-{
+static void cmd_led_period(const command_t *cmd) {
     if (cmd->argc != 1) { printf("error: usage led_period <period_ms>\n"); return; }
     char *end;
     unsigned long val = strtoul(cmd->argv[0], &end, 10);
@@ -33,19 +31,16 @@ static void cmd_led_period(const command_t *cmd)
     print_led_state();
 }
 
-static void cmd_button(const command_t *cmd)
-{
+static void cmd_button(const command_t *cmd) {
     (void)cmd;
     const char *pressed_str = button_task_is_pressed() ? "pressed" : "released";
     printf("button: %s, presses %u\n", pressed_str, (unsigned)button_task_get_press_count());
 }
 
-static void cmd_info(const command_t *cmd)
-{
+static void cmd_info(const command_t *cmd) {
     (void)cmd;
     device_info_t info;
     device_get_info(&info);
-
     printf("name: %s\n", FIRMWARE_NAME);
     printf("version: %s\n", FIRMWARE_VERSION);
     printf("project: %s\n", FIRMWARE_PROJECT);
@@ -58,30 +53,21 @@ static void cmd_info(const command_t *cmd)
 
 static void cmd_uptime(const command_t *cmd) { (void)cmd; printf("uptime: %llu ms\n", systime_ms()); }
 
-static void cmd_profiling(const command_t *cmd)
-{
+static void cmd_profiling(const command_t *cmd) {
     (void)cmd;
     #if PROFILING_ENABLED
     for (uint32_t i = 0; i < PROFILING_MAX_STOPWATCHES; i++) {
         profiling_result_t res;
-        if (profiling_get(i, &res)) {
-            printf("%-10s count %-8u mean %.2f us  max %u us\n", res.name, (unsigned)res.count, res.mean_us, (unsigned)res.max_us);
-        }
+        if (profiling_get(i, &res)) printf("%-10s count %-8u mean %.2f us  max %u us\n", res.name, (unsigned)res.count, res.mean_us, (unsigned)res.max_us);
     }
     #else
     printf("profiling is disabled in this build\n");
     #endif
 }
 
-static void cmd_profiling_reset(const command_t *cmd)
-{
-    (void)cmd;
-    profiling_reset();
-    printf("profiling reset\n");
-}
+static void cmd_profiling_reset(const command_t *cmd) { (void)cmd; profiling_reset(); printf("profiling reset\n"); }
 
-static void cmd_pi_start(const command_t *cmd)
-{
+static void cmd_pi_start(const command_t *cmd) {
     uint32_t terms = 1000000;
     if (cmd->argc > 1) { printf("error: usage pi_start [terms]\n"); return; }
     if (cmd->argc == 1) {
@@ -91,7 +77,6 @@ static void cmd_pi_start(const command_t *cmd)
         if (val == 0) { printf("error: terms must be greater than 0\n"); return; }
         terms = (uint32_t)val;
     }
-
     if (pi_task_start(terms)) printf("pi: started, %u terms\n", (unsigned)terms);
     else printf("error: pi is busy\n");
 }
@@ -99,6 +84,7 @@ static void cmd_pi_start(const command_t *cmd)
 static void cmd_pi(const command_t *cmd) { (void)cmd; printf("%s", pi_task_get_result()); }
 
 const api_command_t api_commands[] = {
+    { "help", "list of commands", NULL },
     { "info", "device passport", cmd_info },
     { "uptime", "time since reset", cmd_uptime },
     { "profiling", "show profiling stopwatches", cmd_profiling },

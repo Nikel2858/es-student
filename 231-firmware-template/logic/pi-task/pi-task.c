@@ -1,28 +1,18 @@
-#include "pi-task.h"
+#include "pi-task/pi-task.h"
 #include "systime/systime.h"
 #include <stdio.h>
 
-typedef enum {
-    PI_STATE_IDLE,
-    PI_STATE_RUNNING,
-    PI_STATE_DONE
-} pi_state_t;
-
+typedef enum { PI_STATE_IDLE, PI_STATE_RUNNING, PI_STATE_DONE } pi_state_t;
 #define PI_TERMS_PER_CALL 100
-
 static pi_state_t state;
-static uint32_t total_terms;
-static uint32_t current_k;
-static double sum;
-static double sign;
-static uint64_t start_us;
-static uint64_t spent_us;
+static uint32_t total_terms, current_k;
+static double sum, sign;
+static uint64_t start_us, spent_us;
 static double pi_value;
 
 void pi_task_init(void) { state = PI_STATE_IDLE; }
 
-bool pi_task_start(uint32_t terms)
-{
+bool pi_task_start(uint32_t terms) {
     if (state == PI_STATE_RUNNING || terms == 0) return false;
     total_terms = terms;
     current_k = 0;
@@ -33,29 +23,22 @@ bool pi_task_start(uint32_t terms)
     return true;
 }
 
-void pi_task_handle(void)
-{
+void pi_task_handle(void) {
     if (state != PI_STATE_RUNNING) return;
-
     uint32_t end_k = current_k + PI_TERMS_PER_CALL;
     if (end_k < current_k || end_k > total_terms) end_k = total_terms;
-
-    for (; current_k < end_k; current_k++)
-    {
+    for (; current_k < end_k; current_k++) {
         sum += sign / (2.0 * current_k + 1.0);
         sign = -sign;
     }
-
-    if (current_k >= total_terms)
-    {
+    if (current_k >= total_terms) {
         pi_value = sum * 4.0;
         spent_us = systime_us() - start_us;
         state = PI_STATE_DONE;
     }
 }
 
-const char* pi_task_get_result(void)
-{
+const char* pi_task_get_result(void) {
     static char result_buffer[64];
     if (state == PI_STATE_IDLE) return "pi: not started\n";
     else if (state == PI_STATE_RUNNING) return "pi: running\n";
@@ -64,5 +47,3 @@ const char* pi_task_get_result(void)
         return result_buffer;
     }
 }
-
-bool pi_task_is_done(void) { return state == PI_STATE_DONE; }
