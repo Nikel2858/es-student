@@ -1,15 +1,17 @@
 #include "api-callbacks.h"
+#include "middleware/middleware.h"
+#include "ui/ui.h"
 #include "platform/platform.h"
+#include "api/api.h"
 #include "stdio-text-protocol/stdio-text-protocol.h"
-#include <stddef.h>
-
 int main(void)
 {
     pif_t pif = platform_init();
-    api_init(pif);
+    const middleware_t *mw = middleware_init(pif);
+    ui_bands(mw->display);
+    api_init(mw);
     stdio_text_protocol_init();
-    while (1)
-    {
+    while (1) {
         const command_t *cmd = stdio_text_protocol_handle();
         if (cmd) api_handle(cmd);
     }

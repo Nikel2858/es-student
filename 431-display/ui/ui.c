@@ -1,7 +1,6 @@
-#include "ui.h"
+#include "ui/ui.h"
 #include "display/display-geometry.h"
 #include <stdint.h>
-
 bool ui_bands(const display_mif_t *display)
 {
     uint16_t w = display->width;

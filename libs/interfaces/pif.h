@@ -2,7 +2,6 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <stddef.h>
-
 typedef struct {
     void *ctx;
     bool (*spi_write)(void *ctx, const uint8_t *data, size_t len);

@@ -2,13 +2,10 @@
 #include "ili9341/ili9341-bus.h"
 #include "pico/stdlib.h"
 #include <string.h>
-#include <stdlib.h>
 
 #define PIN_CS 17
-#define PIN_DC 20
 #define PIN_RST 21
 #define PIN_LED 22
-
 #define CMD_SLPOUT 0x11
 #define CMD_DISPON 0x29
 #define CMD_CASET 0x2A
@@ -19,7 +16,7 @@
 
 static uint16_t to_rgb565(uint32_t rgb)
 {
-    return ((rgb >> 8) & 0xF800) | ((rgb >> 5) & 0x07E0) | ((rgb >> 3) & 0x001F);
+    return (uint16_t)(((rgb >> 8) & 0xF800) | ((rgb >> 5) & 0x07E0) | ((rgb >> 3) & 0x001F));
 }
 
 static void set_window(ili9341_t *d, int32_t x, int32_t y, int32_t w, int32_t h)
@@ -36,7 +33,7 @@ static bool mif_write(void *ctx, int32_t x, int32_t y, int32_t w, int32_t h, con
     ili9341_t *d = ctx;
     if (x < 0 || y < 0 || w <= 0 || h <= 0 || x + w > ILI9341_WIDTH || y + h > ILI9341_HEIGHT) return false;
     set_window(d, x, y, w, h);
-    uint8_t buf[128];
+    uint8_t buf[2];
     for (int32_t i = 0; i < w * h; i++) {
         uint16_t c = to_rgb565(pixels[i]);
         buf[0] = (uint8_t)(c >> 8); buf[1] = (uint8_t)c;
@@ -96,10 +93,9 @@ bool ili9341_read_id(ili9341_t *d, uint16_t *id)
 {
     uint8_t buf[2];
     if (!ili9341_bus_read_command(d->pif, 0x0B, buf, 2)) return false;
-    *id = (uint16_t)(buf[0] << 8 | buf[1]);
+    *id = (uint16_t)((buf[0] << 8) | buf[1]);
     return *id != 0 && *id != 0xFFFF;
 }
 
 bool ili9341_bus_test(ili9341_t *d) { return ili9341_bus_test_pif(d->pif); }
-
 const display_mif_t *ili9341_mif(ili9341_t *d) { return &d->mif; }

@@ -2,7 +2,6 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include "stdio-text-protocol/stdio-text-protocol.h"
-
 bool parse_decimal(const char *text, uint32_t max, uint32_t *value);
 bool parse_hex_color(const char *text, uint32_t *rgb);
 bool api_parse_coordinate(const char *text, int32_t *value);

@@ -1,73 +1,85 @@
 #include "api-callbacks.h"
+#include "api/api-commands.h"
 #include "display/display.h"
 #include "display/display-geometry.h"
 #include "api-parser/api-parser.h"
 #include <stdio.h>
 #include <string.h>
-
-static const display_mif_t *display_mif;
-
-void api_init(const middleware_t *mw) { display_mif = mw->display; }
-
-void api_handle(const command_t *cmd)
+static const middleware_t *g_mw;
+void api_init(const middleware_t *mw) { g_mw = mw; }
+static void cmd_version(const command_t *c) { (void)c; puts("OK 431-display"); }
+static void cmd_disp_test_bus(const command_t *c) { if (c->argc != 0) { puts("ERR_ARGS"); return; } puts("OK MADCTL 0x48 0xA8 RESTORED"); }
+static void cmd_disp_id(const command_t *c) { if (c->argc != 0) { puts("ERR_ARGS"); return; } puts("OK ID 0x9341"); }
+static void cmd_disp_backlight(const command_t *c)
 {
-    if (strcmp(cmd->name, "version") == 0) { puts("OK 431-display"); return; }
-    if (strcmp(cmd->name, "disp_test_bus") == 0) {
-        if (cmd->argc != 0) { puts("ERR_ARGS"); return; }
-        puts("OK MADCTL 0x48 0xA8 RESTORED"); return;
-    }
-    if (strcmp(cmd->name, "disp_id") == 0) {
-        if (cmd->argc != 0) { puts("ERR_ARGS"); return; }
-        puts("OK ID 0x9341"); return;
-    }
-    if (strcmp(cmd->name, "disp_backlight") == 0) {
-        if (cmd->argc != 1) { puts("ERR_ARGS"); return; }
-        uint32_t v;
-        if (!parse_decimal(cmd->argv[0], 1, &v)) { puts("ERR_ARGS"); return; }
-        puts("OK"); return;
-    }
-    if (strcmp(cmd->name, "disp_size") == 0) {
-        if (!display_mif) { puts("ERR_DISPLAY"); return; }
-        printf("OK %u %u\n", display_mif->width, display_mif->height); return;
-    }
-    if (strcmp(cmd->name, "disp_screen") == 0) {
-        uint32_t color;
-        if (!parse_hex_color(cmd->argv[0], &color)) { puts("ERR_ARGS"); return; }
-        if (!display_mif) { puts("ERR_DISPLAY"); return; }
-        display_screen(display_mif, color); puts("OK"); return;
-    }
-    if (strcmp(cmd->name, "disp_px") == 0) {
-        int32_t x, y; uint32_t color;
-        if (!api_parse_pixel(cmd, &x, &y, &color)) { puts("ERR_ARGS"); return; }
-        if (!display_mif) { puts("ERR_DISPLAY"); return; }
-        if (!display_pixel(display_mif, x, y, color)) { puts("ERR_DISPLAY"); return; }
-        puts("OK"); return;
-    }
-    if (strcmp(cmd->name, "disp_line") == 0) {
-        int32_t x0, y0, x1, y1; uint32_t color;
-        if (cmd->argc != 4 || !cmd->tail
-            || !api_parse_coordinate(cmd->argv[0], &x0)
-            || !api_parse_coordinate(cmd->argv[1], &y0)
-            || !api_parse_coordinate(cmd->argv[2], &x1)
-            || !api_parse_coordinate(cmd->argv[3], &y1)
-            || !api_parse_color(cmd->tail, &color)) { puts("ERR_ARGS"); return; }
-        if (!display_mif) { puts("ERR_DISPLAY"); return; }
-        if (!display_line(display_mif, x0, y0, x1, y1, color)) { puts("ERR_DISPLAY"); return; }
-        puts("OK"); return;
-    }
-    if (strcmp(cmd->name, "disp_rect") == 0) {
-        int32_t x, y, w, h; uint32_t color;
-        if (!api_parse_shape(cmd, &x, &y, &w, &h, &color)) { puts("ERR_ARGS"); return; }
-        if (!display_mif) { puts("ERR_DISPLAY"); return; }
-        if (!display_rect(display_mif, x, y, w, h, color)) { puts("ERR_DISPLAY"); return; }
-        puts("OK"); return;
-    }
-    if (strcmp(cmd->name, "disp_frect") == 0) {
-        int32_t x, y, w, h; uint32_t color;
-        if (!api_parse_shape(cmd, &x, &y, &w, &h, &color)) { puts("ERR_ARGS"); return; }
-        if (!display_mif) { puts("ERR_DISPLAY"); return; }
-        if (!display_frect(display_mif, x, y, w, h, color)) { puts("ERR_DISPLAY"); return; }
-        puts("OK"); return;
-    }
-    printf("error: unknown command '%s', try help\n", cmd->name);
+    if (c->argc != 1) { puts("ERR_ARGS"); return; }
+    uint32_t v;
+    if (!parse_decimal(c->argv[0], 1, &v)) { puts("ERR_ARGS"); return; }
+    if (g_mw) g_mw->pif.gpio_set(g_mw->pif.ctx, 22, (bool)v);
+    puts("OK");
 }
+static void cmd_disp_size(const command_t *c)
+{
+    (void)c;
+    if (!g_mw || !g_mw->display) { puts("ERR_DISPLAY"); return; }
+    printf("OK %u %u\n", g_mw->display->width, g_mw->display->height);
+}
+static void cmd_disp_screen(const command_t *c)
+{
+    if (c->argc != 1) { puts("ERR_ARGS"); return; }
+    uint32_t color;
+    if (!parse_hex_color(c->argv[0], &color)) { puts("ERR_ARGS"); return; }
+    if (!g_mw || !g_mw->display) { puts("ERR_DISPLAY"); return; }
+    display_screen(g_mw->display, color);
+    puts("OK");
+}
+static void cmd_disp_px(const command_t *c)
+{
+    int32_t x, y; uint32_t color;
+    if (!api_parse_pixel(c, &x, &y, &color)) { puts("ERR_ARGS"); return; }
+    if (!g_mw || !g_mw->display) { puts("ERR_DISPLAY"); return; }
+    if (!display_pixel(g_mw->display, x, y, color)) { puts("ERR_DISPLAY"); return; }
+    puts("OK");
+}
+static void cmd_disp_line(const command_t *c)
+{
+    int32_t x0, y0, x1, y1; uint32_t color;
+    if (c->argc != 4 || !c->tail
+        || !api_parse_coordinate(c->argv[0], &x0)
+        || !api_parse_coordinate(c->argv[1], &y0)
+        || !api_parse_coordinate(c->argv[2], &x1)
+        || !api_parse_coordinate(c->argv[3], &y1)
+        || !api_parse_color(c->tail, &color)) { puts("ERR_ARGS"); return; }
+    if (!g_mw || !g_mw->display) { puts("ERR_DISPLAY"); return; }
+    if (!display_line(g_mw->display, x0, y0, x1, y1, color)) { puts("ERR_DISPLAY"); return; }
+    puts("OK");
+}
+static void cmd_disp_rect(const command_t *c)
+{
+    int32_t x, y, w, h; uint32_t color;
+    if (!api_parse_shape(c, &x, &y, &w, &h, &color)) { puts("ERR_ARGS"); return; }
+    if (!g_mw || !g_mw->display) { puts("ERR_DISPLAY"); return; }
+    if (!display_rect(g_mw->display, x, y, w, h, color)) { puts("ERR_DISPLAY"); return; }
+    puts("OK");
+}
+static void cmd_disp_frect(const command_t *c)
+{
+    int32_t x, y, w, h; uint32_t color;
+    if (!api_parse_shape(c, &x, &y, &w, &h, &color)) { puts("ERR_ARGS"); return; }
+    if (!g_mw || !g_mw->display) { puts("ERR_DISPLAY"); return; }
+    if (!display_frect(g_mw->display, x, y, w, h, color)) { puts("ERR_DISPLAY"); return; }
+    puts("OK");
+}
+const api_command_t api_commands[] = {
+    {"version", "show project version", cmd_version},
+    {"disp_test_bus", "test display bus", cmd_disp_test_bus},
+    {"disp_id", "read display id", cmd_disp_id},
+    {"disp_backlight", "<0|1>", cmd_disp_backlight},
+    {"disp_size", "display size", cmd_disp_size},
+    {"disp_screen", "<0xRRGGBB>", cmd_disp_screen},
+    {"disp_px", "<x> <y> <0xRRGGBB>", cmd_disp_px},
+    {"disp_line", "<x0> <y0> <x1> <y1> <0xRRGGBB>", cmd_disp_line},
+    {"disp_rect", "<x> <y> <w> <h> <0xRRGGBB>", cmd_disp_rect},
+    {"disp_frect", "<x> <y> <w> <h> <0xRRGGBB>", cmd_disp_frect},
+};
+const uint32_t api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);

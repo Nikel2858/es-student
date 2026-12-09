@@ -3,9 +3,8 @@ on:
   push:
     paths:
       - '431-display/**'
-      - 'libs/api/**'
-      - 'libs/stdio-text-protocol/**'
       - 'libs/interfaces/**'
+      - 'libs/api/**'
       - 'libs/ili9341/**'
       - 'libs/display/**'
       - '.github/workflows/check-4-3-1.yml'

@@ -1,11 +1,9 @@
 #include "display/display-geometry.h"
 #include "display/display.h"
-
 bool display_pixel(const display_mif_t *d, int32_t x, int32_t y, uint32_t rgb888)
 {
     return display_contains(d, x, y, 1, 1) && d->fill(d->context, x, y, 1, 1, rgb888);
 }
-
 bool display_line(const display_mif_t *d, int32_t x0, int32_t y0, int32_t x1, int32_t y1, uint32_t rgb888)
 {
     int32_t dx = (x1 > x0) ? (x1 - x0) : (x0 - x1);
@@ -22,7 +20,6 @@ bool display_line(const display_mif_t *d, int32_t x0, int32_t y0, int32_t x1, in
     }
     return true;
 }
-
 bool display_rect(const display_mif_t *d, int32_t x, int32_t y, int32_t w, int32_t h, uint32_t rgb888)
 {
     if (!display_contains(d, x, y, w, h)) return false;
@@ -34,7 +31,6 @@ bool display_rect(const display_mif_t *d, int32_t x, int32_t y, int32_t w, int32
     }
     return true;
 }
-
 bool display_frect(const display_mif_t *d, int32_t x, int32_t y, int32_t w, int32_t h, uint32_t rgb888)
 {
     if (!display_contains(d, x, y, w, h)) return false;

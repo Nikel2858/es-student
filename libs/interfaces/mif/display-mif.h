@@ -1,8 +1,6 @@
 #pragma once
 #include <stdint.h>
 #include <stdbool.h>
-#include <stddef.h>
-
 typedef struct {
     void *context;
     uint16_t width;
